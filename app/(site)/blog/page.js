@@ -3,7 +3,7 @@ import BlogListing from "@/components/BlogListing";
 import CtaSection from "@/components/CtaSection";
 import FederalMarquee from "@/components/FederalMarquee";
 import MailingListSection from "@/components/MailingListSection";
-import { blogCategories, blogPosts } from "@/data/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/strapi";
 
 export const metadata = {
   title: "Flooring Blog | Guides, Tips & Trends | FMP Flooring",
@@ -36,7 +36,13 @@ const ctaContent = [
   },
 ];
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const blogPosts = await getPublishedBlogPosts();
+  const blogCategories = [
+    "All",
+    ...new Set(blogPosts.map((post) => post.category).filter(Boolean)),
+  ];
+
   return (
     <main className="flex flex-1 flex-col bg-white">
       <section className="relative isolate overflow-hidden bg-blue py-14 text-white sm:py-16 lg:py-[70px]">
