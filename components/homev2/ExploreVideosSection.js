@@ -87,8 +87,9 @@ function MobileDotArrow({ direction, onClick }) {
 }
 
 function getVideoSlidesToShow(width) {
-  if (width < 1024) return 2;
-  return 3;
+  if (width < 640) return 2;
+  if (width < 1024) return 3;
+  return 4;
 }
 
 const FALLBACK_POSTER = "/images/Hero-Image.jpg";
@@ -265,14 +266,11 @@ export default function ExploreVideosSection({ content }) {
   const [activeVideo, setActiveVideo] = useState(null);
   const sliderRef = useRef(null);
   const [slidesToShow, setSlidesToShow] = useState(2);
-  const [isDesktop, setIsDesktop] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      const width = window.innerWidth;
-      setSlidesToShow(getVideoSlidesToShow(width));
-      setIsDesktop(width >= 1024);
+      setSlidesToShow(getVideoSlidesToShow(window.innerWidth));
     };
     update();
     setReady(true);
@@ -285,16 +283,17 @@ export default function ExploreVideosSection({ content }) {
   const currentTab = section.tabs.find((tab) => tab.id === activeTab) || section.tabs[0];
   const videos = currentTab?.videos || [];
   const showTabs = section.tabs.length > 1;
-  // Same pattern as Featured Projects: slider on mobile/tablet, grid on desktop
-  const useSlider = ready && !isDesktop;
 
   const settings = {
     dots: true,
-    infinite: true,
+    infinite: videos.length > slidesToShow,
     speed: 450,
-    slidesToShow,
+    slidesToShow: Math.min(slidesToShow, Math.max(videos.length, 1)),
     slidesToScroll: 1,
     arrows: false,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    pauseOnHover: true,
     appendDots: (dots) => (
       <div className="explore-videos-dots">
         <div className="flex items-center justify-center gap-2">
@@ -363,43 +362,32 @@ export default function ExploreVideosSection({ content }) {
         ) : null}
       </div>
 
-      {useSlider ? (
-        <div className="relative mx-auto mt-7 max-w-7xl pb-8 sm:mt-10" role="tabpanel">
-          <div className="explore-videos-slider w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-            {ready ? (
-              <Slider key={`${activeTab}-${slidesToShow}`} ref={sliderRef} {...settings}>
-                {videos.map((video, index) => (
-                  <div
-                    key={`${currentTab.id}-${video.src}-${index}`}
-                    className="px-1.5 pb-2 sm:px-2"
-                  >
-                    <VideoCard video={video} onPlay={setActiveVideo} />
-                  </div>
-                ))}
-              </Slider>
-            ) : (
-              <div className="mx-auto grid max-w-sm grid-cols-1 gap-3">
-                {videos[0] ? (
-                  <VideoCard video={videos[0]} onPlay={setActiveVideo} />
-                ) : null}
-              </div>
-            )}
-          </div>
+      <div className="relative mx-auto mt-7 max-w-7xl pb-10 sm:mt-10" role="tabpanel">
+        <div className="explore-videos-slider w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+          {ready ? (
+            <Slider key={`${activeTab}-${slidesToShow}`} ref={sliderRef} {...settings}>
+              {videos.map((video, index) => (
+                <div
+                  key={`${currentTab.id}-${video.src}-${index}`}
+                  className="px-1 pb-2"
+                >
+                  <VideoCard video={video} onPlay={setActiveVideo} />
+                </div>
+              ))}
+            </Slider>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {videos.slice(0, 4).map((video, index) => (
+                <VideoCard
+                  key={`${currentTab.id}-${video.src}-${index}`}
+                  video={video}
+                  onPlay={setActiveVideo}
+                />
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div
-          role="tabpanel"
-          className="mx-auto mt-7 grid max-w-7xl grid-cols-2 gap-3 px-4 sm:mt-10 sm:grid-cols-3 sm:gap-5 sm:px-6 lg:gap-6 lg:px-8 xl:px-10"
-        >
-          {videos.map((video, index) => (
-            <VideoCard
-              key={`${currentTab.id}-${video.src}-${index}`}
-              video={video}
-              onPlay={setActiveVideo}
-            />
-          ))}
-        </div>
-      )}
+      </div>
 
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </section>

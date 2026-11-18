@@ -34,7 +34,7 @@ function MobileDotArrow({ direction, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous brands" : "Next brands"}
-      className="flex h-9 w-9 shrink-0 items-center justify-center text-teal transition-colors hover:text-blue"
+      className="flex h-9 w-9 shrink-0 items-center justify-center text-teal transition-colors hover:text-white"
     >
       <ArrowIcon direction={direction} />
     </button>
@@ -43,32 +43,21 @@ function MobileDotArrow({ direction, onClick }) {
 
 function getBrandSlidesToShow(width) {
   if (width < 640) return 2;
-  if (width < 1024) return 3;
+  if (width < 768) return 3;
+  if (width < 1024) return 4;
   return 5;
 }
 
 function BrandLogo({ brand }) {
   return (
-    <div className="flex h-32 items-center justify-center border border-grey/70 px-5 py-5 sm:h-36 sm:px-6 sm:py-6 lg:h-40 lg:px-7 lg:py-7">
+    <div className="flex h-28 items-center justify-center rounded-xl bg-white px-3 py-4 shadow-sm sm:h-32 sm:px-5 sm:py-5 lg:h-36 lg:px-6 lg:py-6">
       <Image
         src={brand.logo}
         alt={brand.name}
         width={220}
         height={220}
-        className="h-20 w-auto max-w-[160px] object-contain sm:h-24 sm:max-w-[190px] lg:h-28 lg:max-w-[210px]"
+        className="h-16 w-auto max-w-[130px] object-contain sm:h-20 sm:max-w-[160px] lg:h-24 lg:max-w-[180px]"
       />
-    </div>
-  );
-}
-
-function BrandsGrid({ logos }) {
-  return (
-    <div className="overflow-hidden rounded-2xl bg-white px-5 py-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] sm:px-7 sm:py-8 lg:px-8 lg:py-10">
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {logos.map((brand) => (
-          <BrandLogo key={brand.name} brand={brand} />
-        ))}
-      </div>
     </div>
   );
 }
@@ -88,13 +77,18 @@ function BrandsSlider({ logos }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
+  const visibleSlides = Math.min(slidesToShow, Math.max(logos.length, 1));
+
   const settings = {
     dots: true,
-    infinite: true,
+    infinite: logos.length > visibleSlides,
     speed: 450,
-    slidesToShow,
+    slidesToShow: visibleSlides,
     slidesToScroll: 1,
     arrows: false,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    pauseOnHover: true,
     appendDots: (dots) => (
       <div className="brands-logos-dots">
         <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-x-1 gap-y-2">
@@ -115,47 +109,30 @@ function BrandsSlider({ logos }) {
   };
 
   return (
-    <div className="rounded-2xl bg-white px-4 py-5 shadow-[0_6px_24px_rgba(0,0,0,0.08)] sm:px-7 sm:py-8">
-      <div className="brands-logos-slider w-full">
-        {ready ? (
-          <Slider key={slidesToShow} ref={sliderRef} {...settings}>
-            {logos.map((brand) => (
-              <div key={brand.name} className="px-1 pb-1">
-                <BrandLogo brand={brand} />
-              </div>
-            ))}
-          </Slider>
-        ) : (
-          <div className="grid grid-cols-2 gap-0">
-            {logos.slice(0, 2).map((brand) => (
-              <BrandLogo key={brand.name} brand={brand} />
-            ))}
-          </div>
-        )}
-      </div>
+    <div className="brands-logos-slider w-full">
+      {ready ? (
+        <Slider key={slidesToShow} ref={sliderRef} {...settings}>
+          {logos.map((brand) => (
+            <div key={brand.name} className="px-1.5 pb-1 sm:px-2">
+              <BrandLogo brand={brand} />
+            </div>
+          ))}
+        </Slider>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {logos.slice(0, 5).map((brand) => (
+            <BrandLogo key={brand.name} brand={brand} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 function BrandsSectionBlock({ section }) {
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [ready, setReady] = useState(false);
   const logos = section?.logos || [];
 
-  useEffect(() => {
-    const update = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
-    update();
-    setReady(true);
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
   if (!logos.length) return null;
-
-  // Same pattern as Featured Projects: slider on mobile/tablet, grid on desktop
-  const useSlider = ready && !isDesktop;
 
   return (
     <section className="relative isolate overflow-x-clip py-14 sm:py-16 lg:py-[70px]">
@@ -183,7 +160,7 @@ function BrandsSectionBlock({ section }) {
           <p className="mt-4 text-[15px] leading-7 text-white/80">{section.description}</p>
         </div>
 
-        {useSlider ? <BrandsSlider logos={logos} /> : <BrandsGrid logos={logos} />}
+        <BrandsSlider logos={logos} />
       </div>
     </section>
   );

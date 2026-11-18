@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function PlayIcon() {
   return (
@@ -28,7 +28,122 @@ function ArrowIcon() {
   );
 }
 
-function VideoCard({ video, onPlay }) {
+const FALLBACK_POSTER = "/images/Hero-Image.jpg";
+
+function hasCustomPoster(poster) {
+  return Boolean(poster?.includes("/educational-videos/"));
+}
+
+function LocalVideoCard({ video, onPlay }) {
+  const videoRef = useRef(null);
+  const frameReadyRef = useRef(false);
+  const [failed, setFailed] = useState(false);
+  const [frameReady, setFrameReady] = useState(false);
+  const customPoster = hasCustomPoster(video.poster);
+  const [posterSrc, setPosterSrc] = useState(
+    customPoster ? video.poster : FALLBACK_POSTER,
+  );
+  const usePosterImage = customPoster;
+
+  useEffect(() => {
+    frameReadyRef.current = false;
+    setFailed(false);
+    setFrameReady(false);
+    setPosterSrc(hasCustomPoster(video.poster) ? video.poster : FALLBACK_POSTER);
+  }, [video.src, video.poster]);
+
+  useEffect(() => {
+    if (usePosterImage || failed || frameReady) return undefined;
+    const id = window.setTimeout(() => {
+      frameReadyRef.current = true;
+      setFrameReady(true);
+    }, 4000);
+    return () => window.clearTimeout(id);
+  }, [failed, frameReady, usePosterImage, video.src]);
+
+  const markReady = () => {
+    videoRef.current?.pause();
+    frameReadyRef.current = true;
+    setFrameReady(true);
+  };
+
+  const seekToThumbnail = () => {
+    const el = videoRef.current;
+    if (!el || frameReadyRef.current) return;
+    if (el.readyState < 1) return;
+
+    try {
+      const target =
+        Number.isFinite(el.duration) && el.duration > 0
+          ? Math.min(0.25, Math.max(0.05, el.duration * 0.02))
+          : 0.15;
+
+      if (el.currentTime >= target - 0.01) {
+        markReady();
+        return;
+      }
+
+      el.currentTime = target;
+    } catch {
+      // Retry on canplay / loadeddata
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={() => onPlay(video)}
+      className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-blue/10 text-left shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+      aria-label={`Play video ${video.title || ""}`}
+    >
+      {usePosterImage || failed ? (
+        <Image
+          src={posterSrc}
+          alt={video.title || "Video thumbnail"}
+          fill
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          onError={() => {
+            if (posterSrc !== FALLBACK_POSTER) {
+              setPosterSrc(FALLBACK_POSTER);
+            }
+          }}
+        />
+      ) : (
+        <>
+          {!frameReady ? (
+            <span className="absolute inset-0 animate-pulse bg-blue/15" aria-hidden="true" />
+          ) : null}
+          <video
+            ref={videoRef}
+            src={encodeURI(video.src)}
+            muted
+            playsInline
+            preload="auto"
+            onLoadedMetadata={seekToThumbnail}
+            onLoadedData={seekToThumbnail}
+            onCanPlay={seekToThumbnail}
+            onSeeked={markReady}
+            onError={() => setFailed(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-300 group-hover:scale-105 ${
+              frameReady ? "opacity-100" : "opacity-0"
+            }`}
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+        </>
+      )}
+
+      <span className="absolute inset-0 flex items-center justify-center bg-blue/10 transition-colors group-hover:bg-blue/20">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-[1px] sm:h-14 sm:w-14">
+          <PlayIcon />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function YouTubeVideoCard({ video, onPlay }) {
   return (
     <article className="group overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_rgba(34,30,83,0.08)]">
       <button
@@ -65,7 +180,7 @@ function VideoCard({ video, onPlay }) {
   );
 }
 
-function YouTubeModal({ video, onClose }) {
+function VideoModal({ video, onClose }) {
   useEffect(() => {
     if (!video) return undefined;
 
@@ -84,16 +199,22 @@ function YouTubeModal({ video, onClose }) {
 
   if (!video) return null;
 
+  const isLocal = Boolean(video.src);
+
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={video.title}
+      aria-label={video.title || "Video player"}
     >
       <div
-        className="relative w-full max-w-4xl overflow-hidden rounded-xl bg-black shadow-2xl"
+        className={`relative overflow-hidden rounded-xl bg-black shadow-2xl ${
+          isLocal
+            ? "flex max-h-[85vh] w-full max-w-lg items-center justify-center sm:max-w-md"
+            : "w-full max-w-4xl"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -104,15 +225,27 @@ function YouTubeModal({ video, onClose }) {
         >
           <CloseIcon />
         </button>
-        <div className="aspect-video w-full">
-          <iframe
-            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
-            title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="h-full w-full border-0"
+
+        {isLocal ? (
+          <video
+            src={encodeURI(video.src)}
+            poster={video.poster ? encodeURI(video.poster) : undefined}
+            controls
+            autoPlay
+            playsInline
+            className="max-h-[85vh] w-full object-contain"
           />
-        </div>
+        ) : (
+          <div className="aspect-video w-full">
+            <iframe
+              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -123,6 +256,9 @@ export default function EducationalVideosSection({ content }) {
   const [activeVideo, setActiveVideo] = useState(null);
 
   if (!section) return null;
+
+  const videos = section.videos || [];
+  const usesLocalVideos = videos.some((video) => Boolean(video.src));
 
   return (
     <section className="bg-white py-14 sm:py-16 lg:py-[70px]">
@@ -142,10 +278,20 @@ export default function EducationalVideosSection({ content }) {
           ) : null}
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {section.videos.map((video) => (
-            <li key={`${video.title}-${video.youtubeId}`}>
-              <VideoCard video={video} onPlay={setActiveVideo} />
+        <ul
+          className={
+            usesLocalVideos
+              ? "grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4"
+              : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+          }
+        >
+          {videos.map((video, index) => (
+            <li key={`${video.title}-${video.src || video.youtubeId}-${index}`}>
+              {video.src ? (
+                <LocalVideoCard video={video} onPlay={setActiveVideo} />
+              ) : (
+                <YouTubeVideoCard video={video} onPlay={setActiveVideo} />
+              )}
             </li>
           ))}
         </ul>
@@ -165,7 +311,7 @@ export default function EducationalVideosSection({ content }) {
         ) : null}
       </div>
 
-      <YouTubeModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </section>
   );
 }
