@@ -5,7 +5,25 @@ import { useEffect, useState } from "react";
 const FORM_ID = "qvI3LVdUNkwaVf8kgsKE";
 const DEFAULT_IFRAME_ID = `inline-${FORM_ID}`;
 /** Initial iframe height hint — LeadConnector resizes to actual content */
-const FORM_CONTENT_HEIGHT = 890;
+const FORM_CONTENT_HEIGHT = 1021;
+
+function markScriptReady(script, resolve) {
+  if (script.dataset.fmpEmbedReady === "true") {
+    resolve();
+    return;
+  }
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    script.dataset.fmpEmbedReady = "true";
+    resolve();
+  };
+
+  script.addEventListener("load", finish, { once: true });
+  window.setTimeout(finish, 200);
+}
 
 function waitForFormEmbedScript() {
   return new Promise((resolve) => {
@@ -14,29 +32,27 @@ function waitForFormEmbedScript() {
       return;
     }
 
-    const script = document.querySelector('script[src*="form_embed.js"]');
-    if (!script) {
-      resolve();
-      return;
-    }
+    const deadline = Date.now() + 15_000;
 
-    if (script.dataset.fmpEmbedReady === "true") {
-      resolve();
-      return;
-    }
+    const tryAttach = () => {
+      const script =
+        document.getElementById("msgsndr-form-embed") ||
+        document.querySelector('script[src*="form_embed.js"]');
 
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      script.dataset.fmpEmbedReady = "true";
-      resolve();
+      if (script) {
+        markScriptReady(script, resolve);
+        return;
+      }
+
+      if (Date.now() > deadline) {
+        resolve();
+        return;
+      }
+
+      window.setTimeout(tryAttach, 50);
     };
 
-    script.addEventListener("load", finish, { once: true });
-
-    // Cached / beforeInteractive: load may not fire again.
-    window.setTimeout(finish, 120);
+    tryAttach();
   });
 }
 
@@ -95,6 +111,7 @@ export default function LeadConnectorForm({
       {mountIframe ? (
         <iframe
           src={`https://api.leadconnectorhq.com/widget/form/${FORM_ID}`}
+          loading="lazy"
           onLoad={() => setIframeReady(true)}
           style={{
             width: "100%",

@@ -28,8 +28,9 @@ export default function RootLayout({ children }) {
         {children}
         <ScrollToTopButton />
         <Script
+          id="msgsndr-form-embed"
           src="https://link.msgsndr.com/js/form_embed.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"
