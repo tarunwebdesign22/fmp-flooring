@@ -52,7 +52,7 @@ function ArrowIcon() {
 function getBlockImage(block) {
   const media = block.image;
   const image = Array.isArray(media) ? media[0] : media;
-  const url = block.imageUrl || image?.url;
+  const url = image?.url || block.imageUrl;
 
   if (!url) return null;
   return url.startsWith("http") ? url : `${STRAPI_URL}${url}`;

@@ -44,3 +44,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backups and temporary files
+/backups/
+/app/(site)/blog/[slug]/page.js.backup-before-strapi-images
+/0
+/image?.data?.attributes?.url
+/{bullet.value}
+
+# FMP local backup exclusion
+/app/(site)/blog/[[]slug]/page.js.backup-before-strapi-images

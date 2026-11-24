@@ -5,6 +5,12 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+     
+     {
+         protocol: "https",
+         hostname: "cms.fmpflooring.com",
+         pathname: "/uploads/**",
+        },
       {
         protocol: "https",
         hostname: "fmpflooring.com",
