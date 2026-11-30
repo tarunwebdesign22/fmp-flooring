@@ -364,17 +364,14 @@ function HeroCopy({ section }) {
   );
 }
 
-function EstimateFormCard({ className = "" }) {
+function EstimateFormCard({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-homev2" }) {
   return (
     <div
       className={`overflow-hidden rounded-2xl bg-white shadow-[0_16px_50px_rgba(0,0,0,0.35)] ${className}`}
     >
       <div className="h-1.5 w-full bg-teal" aria-hidden="true" />
       <div className="p-1.5 sm:p-2">
-        <LeadConnectorForm
-          iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2"
-          className="rounded-xl"
-        />
+        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" />
       </div>
     </div>
   );
@@ -466,15 +463,22 @@ export default function HeroSectionCopy({ content }) {
           aria-hidden="true"
         />
 
-        {/* Fixed content — single form instance for mobile + desktop */}
+        {/* Banner content — form stays beside copy on desktop only */}
         <section className="relative z-10" aria-label="Welcome to FMP Flooring">
-          <div className="relative mx-auto grid max-w-7xl items-start gap-6 px-4 pt-14 pb-10 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-8 lg:px-10 lg:pt-20 lg:pb-14 xl:pt-24 xl:pb-16">
+          <div className="relative mx-auto grid max-w-7xl items-start gap-6 px-4 pt-14 pb-12 sm:px-8 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-8 lg:px-10 lg:pt-20 lg:pb-14 xl:pt-24 xl:pb-16">
             <HeroCopy section={section} />
-            <div className="w-full max-w-[26rem] justify-self-center lg:w-[26rem] lg:max-w-none lg:justify-self-end">
-              <EstimateFormCard />
+            <div className="hidden w-[26rem] max-w-none justify-self-end lg:block">
+              <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2" />
             </div>
           </div>
         </section>
+      </div>
+
+      {/* Mobile: form below banner so the hero image stays uncluttered */}
+      <div className="bg-greylight px-4 py-8 sm:px-8 lg:hidden">
+        <div className="mx-auto w-full max-w-[26rem]">
+          <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2-mobile" />
+        </div>
       </div>
 
       <HeroStatsStrip items={section.stats} />
