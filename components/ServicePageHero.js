@@ -31,15 +31,14 @@ const benefitIcons = {
   ),
 };
 
-function EstimateForm() {
+function EstimateForm({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-service" }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/40 bg-white/55 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md">
+    <div
+      className={`overflow-hidden rounded-2xl border border-white/40 bg-white/55 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md ${className}`}
+    >
       <div className="h-1.5 w-full bg-teal" aria-hidden="true" />
       <div className="p-1.5 sm:p-2">
-        <LeadConnectorForm
-          iframeId="inline-qvI3LVdUNkwaVf8kgsKE-service"
-          className="rounded-xl"
-        />
+        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" />
       </div>
     </div>
   );
@@ -73,7 +72,7 @@ function FinancingContent({ financing }) {
       <HeroEyebrow asBadge={financing.eyebrowAsBadge}>
         {financing.eyebrow}
       </HeroEyebrow>
-      <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-[3.15rem] lg:leading-[1.12]">
+      <h1 className="mt-4 max-w-3xl text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white sm:mt-5 sm:text-4xl md:text-5xl lg:text-[3.15rem] lg:leading-[1.12]">
         {financing.titleHighlightValue ? (
           <>
             {financing.titleBefore}
@@ -86,7 +85,7 @@ function FinancingContent({ financing }) {
       </h1>
       <span className="mt-4 block h-1 w-16 bg-teal" aria-hidden="true" />
 
-      <p className="mt-5 max-w-3xl text-lg leading-8 text-white sm:text-xl sm:leading-8">
+      <p className="mt-4 max-w-3xl text-base leading-7 text-white sm:mt-5 sm:text-lg sm:leading-8 lg:text-xl lg:leading-8">
         {financing.description}
       </p>
 
@@ -109,10 +108,10 @@ function FinancingContent({ financing }) {
       ) : null}
 
       {financing.buttonText && financing.buttonHref ? (
-        <div className="mt-7">
+        <div className="mt-6 sm:mt-7">
           <Link
             href={financing.buttonHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#fdbf3e] px-6 py-3.5 text-base font-bold uppercase tracking-wide text-blue [text-shadow:none] transition-colors hover:bg-white hover:text-blue"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#fdbf3e] px-5 py-3 text-sm font-bold uppercase tracking-wide text-blue [text-shadow:none] transition-colors hover:bg-white hover:text-blue sm:px-6 sm:py-3.5 sm:text-base"
           >
             {financing.buttonText}
             <span aria-hidden="true">→</span>
@@ -136,12 +135,12 @@ function ServiceContent({ section }) {
         </p>
       ) : null}
 
-      <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-[3.15rem] lg:leading-[1.12]">
+      <h1 className="mt-4 max-w-3xl text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white sm:mt-5 sm:text-4xl md:text-5xl lg:text-[3.15rem] lg:leading-[1.12]">
         {section.title}
       </h1>
 
       {section.description ? (
-        <p className="mt-5 max-w-3xl text-base leading-7 text-white sm:text-lg sm:leading-8 lg:text-xl lg:leading-8">
+        <p className="mt-4 max-w-3xl text-base leading-7 text-white sm:mt-5 sm:text-lg sm:leading-8 lg:text-xl lg:leading-8">
           {section.description}
         </p>
       ) : null}
@@ -149,7 +148,7 @@ function ServiceContent({ section }) {
       {section.buttonText && section.buttonHref ? (
         <Link
           href={section.buttonHref}
-          className="mt-8 inline-flex items-center gap-2 rounded bg-[#fdbf3e] px-6 py-3.5 text-base font-bold uppercase tracking-wide text-blue [text-shadow:none] transition-colors hover:bg-white hover:text-blue"
+          className="mt-7 inline-flex items-center gap-2 rounded bg-[#fdbf3e] px-5 py-3 text-sm font-bold uppercase tracking-wide text-blue [text-shadow:none] transition-colors hover:bg-white hover:text-blue sm:mt-8 sm:px-6 sm:py-3.5 sm:text-base"
         >
           {section.buttonText}
           <span aria-hidden="true">→</span>
@@ -250,6 +249,26 @@ export default function ServicePageHero({ content }) {
     section.financing?.backgroundImage ||
     "/images/01-1.jpg";
 
+  const heroCopy = hasFinancing ? (
+    <div className="min-w-0">
+      <FinancingContent financing={current.financing} />
+      <SliderControls
+        slides={slides}
+        activeSlide={activeSlide}
+        setActiveSlide={setActiveSlide}
+      />
+    </div>
+  ) : (
+    <div className="min-w-0">
+      <ServiceContent section={current} />
+      <SliderControls
+        slides={slides}
+        activeSlide={activeSlide}
+        setActiveSlide={setActiveSlide}
+      />
+    </div>
+  );
+
   return (
     <div>
       <BreadcrumbStrip breadcrumbs={section.breadcrumbs} />
@@ -274,60 +293,35 @@ export default function ServicePageHero({ content }) {
         >
           {hasForm && formOnLeft ? (
             <>
-              <div className="order-2 min-w-0 lg:order-1 lg:w-full lg:max-w-[24rem]">
-                <EstimateForm />
+              <div className="hidden min-w-0 lg:order-1 lg:block lg:w-full lg:max-w-[24rem]">
+                <EstimateForm iframeId="inline-qvI3LVdUNkwaVf8kgsKE-service" />
               </div>
-              {hasFinancing ? (
-                <div className="order-1 min-w-0 lg:order-2">
-                  <FinancingContent financing={current.financing} />
-                  <SliderControls
-                    slides={slides}
-                    activeSlide={activeSlide}
-                    setActiveSlide={setActiveSlide}
-                  />
-                </div>
-              ) : (
-                <div className="order-1 min-w-0 lg:order-2">
-                  <ServiceContent section={current} />
-                  <SliderControls
-                    slides={slides}
-                    activeSlide={activeSlide}
-                    setActiveSlide={setActiveSlide}
-                  />
-                </div>
-              )}
+              <div className="min-w-0 lg:order-2">{heroCopy}</div>
             </>
           ) : (
             <>
-              {hasFinancing ? (
-                <div className="min-w-0">
-                  <FinancingContent financing={current.financing} />
-                  <SliderControls
-                    slides={slides}
-                    activeSlide={activeSlide}
-                    setActiveSlide={setActiveSlide}
-                  />
-                </div>
-              ) : (
-                <div className="min-w-0">
-                  <ServiceContent section={current} />
-                  <SliderControls
-                    slides={slides}
-                    activeSlide={activeSlide}
-                    setActiveSlide={setActiveSlide}
-                  />
-                </div>
-              )}
+              {heroCopy}
               {hasForm ? (
-                <div className="min-w-0 lg:w-full lg:max-w-[24rem] lg:justify-self-end">
-                  <EstimateForm />
+                <div className="hidden min-w-0 lg:block lg:w-full lg:max-w-[24rem] lg:justify-self-end">
+                  <EstimateForm iframeId="inline-qvI3LVdUNkwaVf8kgsKE-service" />
                 </div>
               ) : null}
             </>
           )}
         </div>
-
       </section>
+
+      {/* Mobile: form below banner so the hero image stays uncluttered */}
+      {hasForm ? (
+        <div className="bg-greylight px-6 py-8 sm:px-8 lg:hidden">
+          <div className="mx-auto w-full max-w-[26rem]">
+            <EstimateForm
+              className="border-grey/40 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.12)] backdrop-blur-none"
+              iframeId="inline-qvI3LVdUNkwaVf8kgsKE-service-mobile"
+            />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
