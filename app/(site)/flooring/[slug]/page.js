@@ -38,8 +38,9 @@ export async function generateMetadata({ params }) {
   if (!detail) return { title: "Product | FMP Flooring" };
   const { product } = detail;
   return {
-    title: `${product.name} | FMP Flooring`,
-    description: product.specs || `Shop ${product.name} from FMP Flooring in-stock specials.`,
+    title: product.seoTitle || `${product.name} | FMP Flooring`,
+    description:
+      product.seoDescription || product.specs || `Shop ${product.name} from FMP Flooring in-stock specials.`,
   };
 }
 

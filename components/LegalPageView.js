@@ -33,7 +33,8 @@ export default function LegalPageView({ page, documentTitle }) {
             const key = block.heading || `block-${index}`;
             const paragraphs = block.paragraphs || [];
             const bullets = block.bullets || [];
-            if (!block.heading && !bullets.length) {
+            const closing = block.closingParagraphs || [];
+            if (!block.heading && !bullets.length && !closing.length) {
               return paragraphs.map((paragraph, pIndex) => (
                 <p key={`${key}-${pIndex}`}>{paragraph}</p>
               ));
@@ -55,6 +56,11 @@ export default function LegalPageView({ page, documentTitle }) {
                     ))}
                   </ul>
                 ) : null}
+                {closing.map((paragraph, cIndex) => (
+                  <p key={`${key}-c-${cIndex}`} className="mt-3">
+                    {paragraph}
+                  </p>
+                ))}
               </section>
             );
           })}

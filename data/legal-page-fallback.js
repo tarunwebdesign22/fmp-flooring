@@ -60,13 +60,10 @@ export const privacyPolicyFallback = {
       "bullets": [
         "Making a personalized experience for you on Furnish My Place",
         "Restrict/prevent the fraudulent accounts"
-      ]
-    },
-    {
-      "paragraphs": [
-        "This data is not shared with any individual or outside company (apart from website development consultants and service providers of Furnish My Place – who are working with us as a unit to improving the website and customer experience). This information shall remain confidential. We have no access to where you go on the World Wide Web."
       ],
-      "bullets": []
+      "closingParagraphs": [
+        "This data is not shared with any individual or outside company (apart from website development consultants and service providers of Furnish My Place – who are working with us as a unit to improving the website and customer experience). This information shall remain confidential. We have no access to where you go on the World Wide Web."
+      ]
     },
     {
       "heading": "We keep a close eye on keeping your details and information safe.",
