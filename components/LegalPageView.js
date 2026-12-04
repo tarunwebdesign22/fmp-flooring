@@ -28,23 +28,36 @@ export default function LegalPageView({ page, documentTitle }) {
 
       <article className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
         <div className="space-y-8 text-[15px] leading-7 text-blue/80">
-          {(page.blocks || []).map((block, index) => (
-            <section key={block.heading || `block-${index}`} className="space-y-4">
-              {block.heading ? (
-                <h2 className="text-xl font-bold text-blue sm:text-2xl">{block.heading}</h2>
-              ) : null}
-              {block.paragraphs?.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-              ))}
-              {block.bullets?.length ? (
-                <ul className="list-disc space-y-2 pl-5">
-                  {block.bullets.map((bullet) => (
-                    <li key={bullet.slice(0, 48)}>{bullet}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
+          {/* Markup mirrors the hand-written legal pages in commit 30782f9. */}
+          {(page.blocks || []).map((block, index) => {
+            const key = block.heading || `block-${index}`;
+            const paragraphs = block.paragraphs || [];
+            const bullets = block.bullets || [];
+            if (!block.heading && !bullets.length) {
+              return paragraphs.map((paragraph, pIndex) => (
+                <p key={`${key}-${pIndex}`}>{paragraph}</p>
+              ));
+            }
+            return (
+              <section key={key}>
+                {block.heading ? (
+                  <h2 className="text-xl font-bold text-blue">{block.heading}</h2>
+                ) : null}
+                {paragraphs.map((paragraph, pIndex) => (
+                  <p key={`${key}-p-${pIndex}`} className={block.heading || pIndex > 0 ? "mt-3" : undefined}>
+                    {paragraph}
+                  </p>
+                ))}
+                {bullets.length ? (
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {bullets.map((bullet, bIndex) => (
+                      <li key={`${key}-b-${bIndex}`}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            );
+          })}
         </div>
       </article>
     </main>
