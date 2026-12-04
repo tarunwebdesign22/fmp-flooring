@@ -31,14 +31,18 @@ function getVisiblePages(current, total) {
   return result;
 }
 
-export default function ResidentialProjectsGallery() {
+export default function ResidentialProjectsGallery({
+  projects = residentialProjects,
+  intro,
+  projectTypeLabel = "Residential Flooring Project",
+}) {
   const [page, setPage] = useState(1);
-  const totalPages = Math.max(1, Math.ceil(residentialProjects.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(projects.length / PAGE_SIZE));
 
   const pageProjects = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return residentialProjects.slice(start, start + PAGE_SIZE);
-  }, [page]);
+    return projects.slice(start, start + PAGE_SIZE);
+  }, [page, projects]);
 
   const visiblePages = useMemo(() => getVisiblePages(page, totalPages), [page, totalPages]);
 
@@ -57,15 +61,15 @@ export default function ResidentialProjectsGallery() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal">
-            Project Gallery
+            {intro?.eyebrow || "Project Gallery"}
           </p>
           <h2 className="mt-3 text-3xl font-bold text-blue sm:text-4xl">
-            We are the experts in good taste!
+            {intro?.title || "We are the experts in good taste!"}
           </h2>
           <span className="mx-auto mt-3 block h-1 w-16 bg-teal" aria-hidden="true" />
           <p className="mt-5 text-[15px] leading-7 text-blue/70">
-            Browse our residential flooring projects — beautiful floors installed in homes
-            across the Carolinas with craftsmanship and care.
+            {intro?.description ||
+              "Browse our residential flooring projects — beautiful floors installed in homes across the Carolinas with craftsmanship and care."}
           </p>
         </div>
 
@@ -98,9 +102,7 @@ export default function ResidentialProjectsGallery() {
                   <h3 className="text-lg font-bold leading-snug text-blue sm:text-xl">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-blue/50">
-                    Residential Flooring Project
-                  </p>
+                  <p className="mt-2 text-sm font-medium text-blue/50">{projectTypeLabel}</p>
                 </div>
               </article>
             );
@@ -125,7 +127,7 @@ export default function ResidentialProjectsGallery() {
             aria-label="Project gallery pagination"
           >
             <p className="text-sm font-medium text-blue/55">
-              Page {page} of {totalPages} · {residentialProjects.length} projects
+              Page {page} of {totalPages} · {projects.length} projects
             </p>
 
             <div className="flex w-full flex-nowrap items-center justify-center gap-1 overflow-x-auto px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -184,11 +184,18 @@ export default function BeforeAfterSection({ content }) {
 
           <p className="mt-4 text-lg font-medium text-blue/80">{section.tagline}</p>
 
-          {section.paragraphs.map((text) => (
-            <p key={text.slice(0, 24)} className="mt-4 text-[15px] leading-7 text-blue/70">
-              {text}
-            </p>
-          ))}
+          {(section.paragraphs || []).map((item, index) => {
+            const text = typeof item === "string" ? item : item?.value ?? "";
+            if (!text) return null;
+            return (
+              <p
+                key={`para-${index}-${text.slice(0, 24)}`}
+                className="mt-4 text-[15px] leading-7 text-blue/70"
+              >
+                {text}
+              </p>
+            );
+          })}
 
           <Link
             href={section.buttonHref}

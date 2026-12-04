@@ -3,74 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-
-const menu = [
-  {
-    label: "Flooring",
-    children: [
-      { label: "Luxury Vinyl Plank", href: "/lvp" },
-      { label: "Broadloom Carpet", href: "/broadloom-carpet" },
-      { label: "Carpet Tile", href: "/carpet-tile" },
-      { label: "Ceramic Flooring", href: "/ceramic" },
-      { label: "Rubber", href: "/rubber" },
-      { label: "Hardwood", href: "/hardwood" },
-      { label: "Laminate", href: "/laminate" },
-      { label: "VCT", href: "/vct" },
-    ],
-  },
-  {
-    label: "Bathroom Remodeling",
-    children: [
-      {
-        label: "Custom Bathroom Remodel",
-        href: "/custom-bathroom-remodel",
-      },
-      // Hidden for now
-      // {
-      //   label: "Custom Tile Showers",
-      //   href: "/custom-bathroom-remodel#services",
-      // },
-      // {
-      //   label: "Tub-to-Shower Conversions",
-      //   href: "/custom-bathroom-remodel#services",
-      // },
-      // {
-      //   label: "Bathtub Replacement",
-      //   href: "/custom-bathroom-remodel#services",
-      // },
-      // {
-      //   label: "Bathroom Tile & Flooring",
-      //   href: "/custom-bathroom-remodel#services",
-      // },
-      {
-        label: "One-Day Shower Remodel",
-        href: "/one-day-shower-remodel",
-      },
-      {
-        label: "Bathroom Gallery",
-        href: "/bathroom-gallery",
-      },
-    ],
-  },
-  {
-    label: "Projects",
-    children: [
-      { label: "Commercial Projects", href: "/commercial" },
-      { label: "Residential Projects", href: "/residential" },
-    ],
-  },
-  {
-    label: "Resources",
-    children: [
-      { label: "About Us", href: "/about-us" },
-      { label: "Blogs", href: "/blog" },
-      { label: "Educational Videos", href: "/educational-videos" },
-      { label: "Contact Us", href: "/contact-us" },
-    ],
-  },
-  { label: "FAQ's", href: "/#faq" },
-];
+import { useEffect, useMemo, useRef, useState } from "react";
+import { buildHeaderMenu } from "@/lib/header-menu-fallback";
 
 function MenuSquare({ color = "gold", onDark = false }) {
   const tone =
@@ -100,7 +34,7 @@ function pathOf(href) {
   return href.split("#")[0] || "/";
 }
 
-function itemIsActive(item, pathname) {
+function itemIsActive(item, pathname, menu) {
   if (!item.children) return false;
   const matches = item.children.some((child) => pathOf(child.href) === pathname);
   if (!matches) return false;
@@ -110,7 +44,17 @@ function itemIsActive(item, pathname) {
   return groups.length === 1;
 }
 
-export default function Header() {
+export default function Header({
+  logoSrc = "/images/FMP-Flooring-fiNAL-lOGO-scaled.png",
+  ctaLabel = "In Stock Specials",
+  ctaHref = "/in-stock-specials",
+  primaryLinks,
+  resourceLinks,
+}) {
+  const menu = useMemo(
+    () => buildHeaderMenu(primaryLinks, resourceLinks),
+    [primaryLinks, resourceLinks],
+  );
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -215,7 +159,7 @@ export default function Header() {
           >
             <Link href="/" className="shrink-0" aria-label="FMP Flooring home">
               <Image
-                src="/images/FMP-Flooring-fiNAL-lOGO-scaled.png"
+                src={logoSrc}
                 alt="FMP Flooring"
                 width={180}
                 height={200}
@@ -231,7 +175,7 @@ export default function Header() {
             <nav ref={navRef} aria-label="Primary" className="hidden min-w-0 flex-1 lg:block">
               <ul className="mt-8 flex items-center justify-center gap-x-3 xl:gap-x-4">
                 {menu.map((item, index) => {
-                  const active = itemIsActive(item, pathname);
+                  const active = itemIsActive(item, pathname, menu);
                   const expanded = openMenu === item.label;
                   const square = index % 2 === 0 ? "gold" : "blue";
 
@@ -329,10 +273,10 @@ export default function Header() {
 
             <div className="mt-7 ml-auto flex items-center gap-3">
               <Link
-                href="/in-stock-specials"
+                href={ctaHref}
                 className="hidden items-center justify-center rounded-lg bg-teal px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal/90 sm:inline-flex"
               >
-                In Stock Specials
+                {ctaLabel}
               </Link>
 
               <button
@@ -420,11 +364,11 @@ export default function Header() {
             </ul>
 
             <Link
-              href="/in-stock-specials"
+              href={ctaHref}
               onClick={closeMenus}
               className="mt-4 flex w-full items-center justify-center rounded-lg bg-teal px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal/90 sm:hidden"
             >
-              In Stock Specials
+              {ctaLabel}
             </Link>
           </div>
         </div>

@@ -295,6 +295,25 @@ export function ServiceCompareSection({ content }) {
   );
 }
 
+export function ServiceProcessIntroSection({ content }) {
+  const section = content?.[0];
+  if (!section?.title && !section?.description) return null;
+
+  return (
+    <section className="bg-white py-12 sm:py-14">
+      <div className="mx-auto max-w-3xl px-6 text-center sm:px-8">
+        {section.title ? (
+          <h2 className="text-2xl font-bold text-blue sm:text-3xl">{section.title}</h2>
+        ) : null}
+        <span className="mx-auto mt-3 block h-1 w-16 bg-teal" aria-hidden="true" />
+        {section.description ? (
+          <p className="mt-5 text-[15px] leading-7 text-blue/75 sm:text-base">{section.description}</p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 export function ServiceInstallSection({ content }) {
   const section = content?.[0];
   if (!section) return null;

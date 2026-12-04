@@ -65,6 +65,11 @@ export default function ComparisonSection({ content }) {
 
   if (!section) return null;
 
+  const rows = section.rows || [];
+  const hasHeader =
+    section.eyebrow || section.title || section.description || section.footnote;
+  if (!hasHeader && !rows.length) return null;
+
   return (
     <section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-[70px]">
       <Image
@@ -93,6 +98,7 @@ export default function ComparisonSection({ content }) {
         </div>
 
         {/* Desktop / tablet comparison table */}
+        {rows.length ? (
         <div className="hidden overflow-hidden rounded-2xl border border-grey/70 bg-white/95 shadow-[0_8px_30px_rgba(34,30,83,0.06)] backdrop-blur-[2px] md:block">
           <div className="grid grid-cols-[1.2fr_1fr_1fr] border-b border-grey/70 bg-blue text-white">
             <div className="px-6 py-5 text-sm font-bold uppercase tracking-wide">
@@ -107,11 +113,11 @@ export default function ComparisonSection({ content }) {
           </div>
 
           <ul>
-            {section.rows.map((row, index) => (
+            {rows.map((row, index) => (
               <li
                 key={row.feature}
                 className={`grid grid-cols-[1.2fr_1fr_1fr] ${
-                  index < section.rows.length - 1 ? "border-b border-grey/60" : ""
+                  index < rows.length - 1 ? "border-b border-grey/60" : ""
                 }`}
               >
                 <div className="flex items-center px-6 py-4 text-sm font-semibold text-blue">
@@ -127,10 +133,12 @@ export default function ComparisonSection({ content }) {
             ))}
           </ul>
         </div>
+        ) : null}
 
         {/* Mobile stacked cards */}
+        {rows.length ? (
         <ul className="flex flex-col gap-4 md:hidden">
-          {section.rows.map((row) => (
+          {rows.map((row) => (
             <li
               key={row.feature}
               className="overflow-hidden rounded-xl border border-grey/70 bg-white/95 shadow-[0_4px_18px_rgba(0,0,0,0.05)] backdrop-blur-[2px]"
@@ -155,6 +163,7 @@ export default function ComparisonSection({ content }) {
             </li>
           ))}
         </ul>
+        ) : null}
 
         {section.footnote ? (
           <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-white/70">

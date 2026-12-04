@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const GALLERY_IMAGES = [
+const DEFAULT_GALLERY_IMAGES = [
   { src: "/images/bathroom-gallery/5.jpg", alt: "Completed bathroom remodel" },
   { src: "/images/bathroom-gallery/8.jpg", alt: "Modern bathroom renovation" },
   { src: "/images/bathroom-gallery/15.jpg", alt: "Custom bathroom tile project" },
@@ -148,7 +148,8 @@ function GalleryLightbox({ images, activeIndex, onClose, onPrev, onNext }) {
   );
 }
 
-export default function BathroomGallery() {
+export default function BathroomGallery({ images = DEFAULT_GALLERY_IMAGES }) {
+  const GALLERY_IMAGES = images?.length ? images : DEFAULT_GALLERY_IMAGES;
   const [activeIndex, setActiveIndex] = useState(null);
 
   const closeLightbox = () => setActiveIndex(null);

@@ -4,12 +4,18 @@ import CtaSection from "@/components/CtaSection";
 import FederalMarquee from "@/components/FederalMarquee";
 import MailingListSection from "@/components/MailingListSection";
 import { getPublishedBlogPosts } from "@/lib/strapi";
+import { getBlogPageSettings, mergeBlogPage } from "@/lib/strapi/blog-page";
 
-export const metadata = {
-  title: "Flooring Blog | Guides, Tips & Trends | FMP Flooring",
-  description:
-    "Explore flooring guides, LVP tips, design trends, and expert advice from FMP Flooring — helping you choose smarter for homes and commercial spaces.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata() {
+  const cms = await getBlogPageSettings();
+  const page = mergeBlogPage(cms);
+  return {
+    title: page.seoTitle,
+    description: page.seoDescription,
+  };
+}
 
 const mailingListContent = [
   {
@@ -37,7 +43,8 @@ const ctaContent = [
 ];
 
 export default async function BlogPage() {
-  const blogPosts = await getPublishedBlogPosts();
+  const [blogPosts, cms] = await Promise.all([getPublishedBlogPosts(), getBlogPageSettings()]);
+  const page = mergeBlogPage(cms);
   const blogCategories = [
     "All",
     ...new Set(blogPosts.map((post) => post.category).filter(Boolean)),
@@ -72,14 +79,13 @@ export default async function BlogPage() {
           </nav>
 
           <p className="mt-5 text-sm font-bold uppercase tracking-[0.14em] text-[#fdbf3e]">
-            Latest Insights
+            {page.heroEyebrow}
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            Flooring Guides, Tips &amp; Design Trends
+            {page.heroTitle}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-white/88 sm:text-lg">
-            Expert advice from FMP Flooring — compare materials, explore LVP trends, and learn
-            how to care for floors that last.
+            {page.heroDescription}
           </p>
         </div>
       </section>
@@ -89,15 +95,10 @@ export default async function BlogPage() {
       <section className="bg-greylight py-14 sm:py-16 lg:py-[70px]">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
           <div className="mb-8 max-w-2xl sm:mb-10">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal">Our Blog</p>
-            <h2 className="mt-3 text-3xl font-bold text-blue sm:text-4xl">
-              Educational Resources
-            </h2>
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal">{page.listingEyebrow}</p>
+            <h2 className="mt-3 text-3xl font-bold text-blue sm:text-4xl">{page.listingTitle}</h2>
             <span className="mt-3 block h-1 w-16 bg-teal" aria-hidden="true" />
-            <p className="mt-5 text-[15px] leading-7 text-blue/70">
-              Browse articles sourced from our latest flooring insights — practical guides for
-              homeowners, remodelers, and commercial decision-makers.
-            </p>
+            <p className="mt-5 text-[15px] leading-7 text-blue/70">{page.listingDescription}</p>
           </div>
 
           <BlogListing posts={blogPosts} categories={blogCategories} />

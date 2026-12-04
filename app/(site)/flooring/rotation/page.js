@@ -1,11 +1,10 @@
+import { notFound } from "next/navigation";
 import CloseoutProductDetailPage from "@/components/CloseoutProductDetailPage";
-import { rotationProduct } from "@/data/products/rotation";
+import { getCloseoutProductDetail } from "@/lib/strapi/closeout";
 
-export const metadata = {
-  title: "Rotation LVP Flooring | 20 MIL Waterproof | FMP Flooring",
-  description:
-    "Shop Rotation luxury vinyl plank flooring — 20 MIL wear layer, 7″ × 60″ waterproof SPC planks with attached pad. In-stock closeout from FMP Flooring.",
-};
+export const dynamic = "force-dynamic";
+
+const slug = "rotation";
 
 const testimonialsContent = [
   {
@@ -46,12 +45,24 @@ const ctaContent = [
   },
 ];
 
-export default function RotationProductPage() {
+export async function generateMetadata() {
+  const detail = await getCloseoutProductDetail(slug);
+  if (!detail) return { title: "Rotation LVP Flooring | FMP Flooring" };
+  return {
+    title: `${detail.product.name} | FMP Flooring`,
+    description: detail.product.specs || undefined,
+  };
+}
+
+export default async function RotationProductPage() {
+  const detail = await getCloseoutProductDetail(slug);
+  if (!detail?.product) notFound();
+  const { product } = detail;
   return (
     <CloseoutProductDetailPage
-      product={rotationProduct}
-      testimonialsContent={testimonialsContent}
-      ctaContent={ctaContent}
+      product={product}
+      testimonialsContent={product.testimonialsContent || testimonialsContent}
+      ctaContent={product.ctaContent || ctaContent}
     />
   );
 }

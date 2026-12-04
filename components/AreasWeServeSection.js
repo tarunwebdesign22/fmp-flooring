@@ -48,7 +48,11 @@ const DEFAULT_AREAS = [
 
 function normalizeArea(area) {
   if (typeof area === "string") return { name: area, zips: [] };
-  return { name: area.name, zips: area.zips || [] };
+  const name =
+    area.name ||
+    (typeof area.value === "string" ? area.value : area.value?.value) ||
+    "";
+  return { name, zips: area.zips || [] };
 }
 
 function LocationIcon() {
@@ -118,7 +122,9 @@ export default function AreasWeServeSection({
 }) {
   if (!areas?.length) return null;
 
-  const normalized = areas.map(normalizeArea);
+  const normalized = areas.map(normalizeArea).filter((area) => area.name);
+  if (!normalized.length) return null;
+
   const perColumn = Math.ceil(normalized.length / 4);
   const columnLists = [0, 1, 2, 3].map((col) =>
     normalized.slice(col * perColumn, col * perColumn + perColumn),
@@ -163,8 +169,8 @@ export default function AreasWeServeSection({
         <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-2 sm:mt-10 sm:gap-x-12 md:grid-cols-4 lg:mt-12 lg:gap-x-16">
           {columnLists.map((column, colIndex) => (
             <ul key={colIndex} className="space-y-3 sm:space-y-3.5">
-              {column.map((area) => (
-                <AreaItem key={area.name} area={area} />
+              {column.map((area, rowIndex) => (
+                <AreaItem key={`${colIndex}-${rowIndex}-${area.name}`} area={area} />
               ))}
             </ul>
           ))}

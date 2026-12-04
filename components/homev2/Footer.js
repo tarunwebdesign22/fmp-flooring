@@ -128,8 +128,29 @@ function MailIcon() {
   );
 }
 
-export default function Footer() {
+export default function Footer({ settings } = {}) {
   const year = new Date().getFullYear();
+  const logoSrc = settings?.logo || "/images/FMP-Flooring-fiNAL-lOGO-White-1-227x300.png";
+  const blurb =
+    settings?.blurb ||
+    "We are a fully licensed, bonded, and insured flooring service provider trusted for a wide range of federal and state projects.";
+  const facebookUrl =
+    settings?.facebookUrl || "https://www.facebook.com/people/FMP-Flooring/100084480100386/";
+  const instagramUrl = settings?.instagramUrl || "https://www.instagram.com/fmpflooring/";
+  const youtubeUrl = settings?.youtubeUrl || "https://www.youtube.com/@furnishmyplace4954";
+  const serviceLinkList = settings?.serviceLinks?.length ? settings.serviceLinks : serviceLinks;
+  const usefulLinkList = settings?.usefulLinks?.length ? settings.usefulLinks : usefulLinks;
+  const proLinkList = settings?.proSolutionsLinks?.length
+    ? settings.proSolutionsLinks
+    : proSolutionsLinks;
+  const certificationList = settings?.certifications?.length ? settings.certifications : certifications;
+  const contactAddress = settings?.address || "4013 Dearborn Pl, Concord, NC 28027, United States";
+  const contactPhone = settings?.phone || "+1 9802521648";
+  const contactPhoneHref = settings?.phoneHref || "tel:+19802521648";
+  const contactEmail = settings?.email || "flooring@furnishmyplace.com";
+  const copyrightName = settings?.copyrightName || "FMP Flooring LLC";
+  const developerName = settings?.developerName || "Tech2Globe";
+  const developerHref = settings?.developerHref || "https://tech2globe.com/";
 
   return (
     <footer className="mt-auto bg-blue text-white">
@@ -137,20 +158,17 @@ export default function Footer() {
         <div>
           <Link href="/" aria-label="FMP Flooring home" className="inline-block">
             <Image
-              src="/images/FMP-Flooring-fiNAL-lOGO-White-1-227x300.png"
+              src={logoSrc}
               alt="FMP Flooring"
               width={120}
               height={158}
               className="h-auto w-[100px] object-contain"
             />
           </Link>
-          <p className="mt-5 max-w-xs text-[15px] leading-7 text-white/90">
-          We are a fully licensed, bonded, and insured flooring service provider
-          trusted for a wide range of federal and state projects.
-          </p>
+          <p className="mt-5 max-w-xs text-[15px] leading-7 text-white/90">{blurb}</p>
           <div className="mt-6 flex items-center gap-3">
             <a
-              href="https://www.facebook.com/people/FMP-Flooring/100084480100386/"
+              href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -159,7 +177,7 @@ export default function Footer() {
               <FacebookIcon />
             </a>
             <a
-              href="https://www.instagram.com/fmpflooring/"
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -168,7 +186,7 @@ export default function Footer() {
               <InstagramIcon />
             </a>
             <a
-              href="https://www.youtube.com/@furnishmyplace4954"
+              href={youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
@@ -182,7 +200,7 @@ export default function Footer() {
         <div>
           <SectionHeading>Pro Solutions</SectionHeading>
           <ul className="space-y-3">
-            {proSolutionsLinks.map((link) => (
+            {proLinkList.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
@@ -200,7 +218,7 @@ export default function Footer() {
             <div>
               <SectionHeading>Our Services</SectionHeading>
               <ul className="space-y-2.5">
-                {serviceLinks.map((link) => (
+                {serviceLinkList.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -216,7 +234,7 @@ export default function Footer() {
             <div>
               <SectionHeading>Useful Links</SectionHeading>
               <ul className="space-y-2.5">
-                {usefulLinks.map((link) => (
+                {usefulLinkList.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -236,19 +254,17 @@ export default function Footer() {
                   <span className="mt-0.5 shrink-0 text-[#fdbf3e]">
                     <MapPinIcon />
                   </span>
-                  <span className="text-[15px] leading-6 text-white/90">
-                    4013 Dearborn Pl, Concord, NC 28027, United States
-                  </span>
+                  <span className="text-[15px] leading-6 text-white/90">{contactAddress}</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-0.5 shrink-0 text-[#fdbf3e]">
                     <PhoneIcon />
                   </span>
                   <a
-                    href="tel:+19802521648"
+                    href={contactPhoneHref}
                     className="text-[15px] text-white/90 transition-colors hover:text-[#fdbf3e]"
                   >
-                    +1 9802521648
+                    {contactPhone}
                   </a>
                 </li>
                 <li className="flex gap-3">
@@ -256,10 +272,10 @@ export default function Footer() {
                     <MailIcon />
                   </span>
                   <a
-                    href="mailto:flooring@furnishmyplace.com"
+                    href={`mailto:${contactEmail}`}
                     className="break-all text-[15px] text-white/90 transition-colors hover:text-[#fdbf3e]"
                   >
-                    flooring@furnishmyplace.com
+                    {contactEmail}
                   </a>
                 </li>
               </ul>
@@ -267,7 +283,7 @@ export default function Footer() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-            {certifications.map((cert) => (
+            {certificationList.map((cert) => (
               <div
                 key={cert.src}
                 className="flex h-16 w-16 items-center justify-center rounded-md bg-white p-1.5 shadow-sm sm:h-[72px] sm:w-[72px]"
@@ -288,18 +304,18 @@ export default function Footer() {
       <div className="border-t border-[#fdbf3e]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-sm text-white/85 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <p>
-            Copyright © {year} FMP Flooring LLC, All rights reserved.{" "}
+            Copyright © {year} {copyrightName}, All rights reserved.{" "}
             <span className="text-white/50" aria-hidden="true">
               |
             </span>{" "}
             Developed by{" "}
             <a
-              href="https://tech2globe.com/"
+              href={developerHref}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-[#fdbf3e]"
             >
-              Tech2Globe
+              {developerName}
             </a>
           </p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">

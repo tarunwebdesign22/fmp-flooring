@@ -7,14 +7,18 @@ import { commercialProjects } from "@/data/commercial-projects";
 
 const PAGE_SIZE = 12;
 
-export default function CommercialProjectsGallery() {
+export default function CommercialProjectsGallery({
+  projects = commercialProjects,
+  intro,
+  projectTypeLabel = "Commercial Flooring Project",
+}) {
   const [page, setPage] = useState(1);
-  const totalPages = Math.max(1, Math.ceil(commercialProjects.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(projects.length / PAGE_SIZE));
 
   const pageProjects = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return commercialProjects.slice(start, start + PAGE_SIZE);
-  }, [page]);
+    return projects.slice(start, start + PAGE_SIZE);
+  }, [page, projects]);
 
   useEffect(() => {
     if (page > totalPages) setPage(totalPages);
@@ -31,15 +35,15 @@ export default function CommercialProjectsGallery() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal">
-            Project Gallery
+            {intro?.eyebrow || "Project Gallery"}
           </p>
           <h2 className="mt-3 text-3xl font-bold text-blue sm:text-4xl">
-            Our Recent Commercial Flooring Projects
+            {intro?.title || "Our Recent Commercial Flooring Projects"}
           </h2>
           <span className="mx-auto mt-3 block h-1 w-16 bg-teal" aria-hidden="true" />
           <p className="mt-5 text-[15px] leading-7 text-blue/70">
-            Schools, hospitals, courthouses, military bases, and commercial spaces —
-            durable flooring installed to perform under real-world demand.
+            {intro?.description ||
+              "Schools, hospitals, courthouses, military bases, and commercial spaces — durable flooring installed to perform under real-world demand."}
           </p>
         </div>
 
@@ -78,9 +82,7 @@ export default function CommercialProjectsGallery() {
                   <h3 className="text-lg font-bold leading-snug text-blue sm:text-xl">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-blue/50">
-                    Commercial Flooring Project
-                  </p>
+                  <p className="mt-2 text-sm font-medium text-blue/50">{projectTypeLabel}</p>
                 </div>
               </article>
             );
@@ -105,7 +107,7 @@ export default function CommercialProjectsGallery() {
             aria-label="Project gallery pagination"
           >
             <p className="text-sm font-medium text-blue/55">
-              Page {page} of {totalPages} · {commercialProjects.length} projects
+              Page {page} of {totalPages} · {projects.length} projects
             </p>
 
             <div className="flex flex-nowrap items-center justify-center gap-1.5">
