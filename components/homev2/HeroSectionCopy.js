@@ -443,7 +443,7 @@ export default function HeroSectionCopy({ content }) {
 
   return (
     <>
-      <div className="relative isolate overflow-hidden">
+      <div id="estimate" className="relative isolate scroll-mt-28 overflow-hidden">
         {/* Background-only slider (does not affect headline or form) */}
         <div className="pointer-events-none absolute inset-0 z-0 bg-[#1c2430]" aria-hidden="true">
           {backgroundImages.map((src, index) => (

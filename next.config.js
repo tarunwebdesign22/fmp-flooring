@@ -44,6 +44,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/estimate",
+        destination: "/#estimate",
+        permanent: false,
+      },
+      {
         source: "/homev2",
         destination: "/",
         permanent: true,
