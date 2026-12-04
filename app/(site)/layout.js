@@ -17,14 +17,7 @@ export default async function SiteLayout({ children }) {
 
   return (
     <>
-      <Header
-        logoSrc={settings?.header?.logo}
-        ctaLabel={settings?.header?.ctaLabel}
-        ctaHref={settings?.header?.ctaHref}
-        primaryLinks={settings?.header?.primaryLinks}
-        // Resources dropdown stays as in 30782f9 (About Us, Blogs, Educational Videos,
-        // Contact Us). The CMS list currently links to pages that do not exist yet.
-      />
+      <Header logoSrc={settings?.header?.logo} />
       {children}
       <AreasWeServeSection {...nonEmpty(settings?.areasWeServe)} />
       <Footer settings={settings?.footer} />
