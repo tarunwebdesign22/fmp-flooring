@@ -5,6 +5,13 @@ import { getSiteSettings } from "@/lib/strapi/site-settings";
 
 export const dynamic = "force-dynamic";
 
+// Drop empty CMS values so AreasWeServeSection keeps its 30782f9 defaults for them.
+function nonEmpty(obj) {
+  return Object.fromEntries(
+    Object.entries(obj || {}).filter(([, value]) => value !== undefined && value !== null && value !== ""),
+  );
+}
+
 export default async function SiteLayout({ children }) {
   const settings = await getSiteSettings();
 
@@ -15,10 +22,11 @@ export default async function SiteLayout({ children }) {
         ctaLabel={settings?.header?.ctaLabel}
         ctaHref={settings?.header?.ctaHref}
         primaryLinks={settings?.header?.primaryLinks}
-        resourceLinks={settings?.header?.resourceLinks}
+        // Resources dropdown stays as in 30782f9 (About Us, Blogs, Educational Videos,
+        // Contact Us). The CMS list currently links to pages that do not exist yet.
       />
       {children}
-      <AreasWeServeSection {...(settings?.areasWeServe || {})} />
+      <AreasWeServeSection {...nonEmpty(settings?.areasWeServe)} />
       <Footer settings={settings?.footer} />
     </>
   );
