@@ -1,3 +1,5 @@
+import { mergeFaqSection, mergeSectionList } from "@/lib/merge-legacy-lists";
+import { inStockSpecialsFallback } from "@/data/in-stock-specials-fallback";
 import CloseoutProductsSection from "@/components/CloseoutProductsSection";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
@@ -25,6 +27,12 @@ function PromoStrip({ promo }) {
 }
 
 export default function InStockSpecialsView({ page, collections, products }) {
+  const faqContent = mergeFaqSection(page.faqContent, inStockSpecialsFallback.faqContent);
+  const testimonialsContent = mergeSectionList(
+    page.testimonialsContent,
+    inStockSpecialsFallback.testimonialsContent,
+    "items",
+  );
   return (
     <main className="flex flex-1 flex-col">
       <ServicePageHero content={page.heroContent} />
@@ -32,8 +40,8 @@ export default function InStockSpecialsView({ page, collections, products }) {
       <PromoStrip promo={page.promoStrip} />
       <CloseoutProductsSection collections={collections} products={products} />
       <FinanceBannerSection content={page.financeBannerContent} />
-      <FaqSection content={page.faqContent} />
-      <TestimonialsSection content={page.testimonialsContent} />
+      <FaqSection content={faqContent} />
+      <TestimonialsSection content={testimonialsContent} />
       <GoogleReviewsSection content={page.googleReviewsContent} />
       <FederalMarquee />
       <CtaSection content={page.ctaContent} />

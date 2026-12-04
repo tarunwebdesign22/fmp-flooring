@@ -19,6 +19,9 @@ import {
 import TestimonialsSection from "@/components/TestimonialsSection";
 import { servicePages30782f9Fallback } from "@/data/service-pages-30782f9-fallback";
 import { resolveLocalImage } from "@/lib/local-image";
+import { mergeFaqSection, mergeSectionList } from "@/lib/merge-legacy-lists";
+import { getServicePageFallback } from "@/lib/strapi/service-page-data";
+import { mapFallbackToPage } from "@/lib/strapi/service-page";
 
 const hasItems = (content, key = "items") => Boolean(content?.[0]?.[key]?.length);
 
@@ -114,6 +117,13 @@ export default function ServicePageView({ page: cmsPage }) {
   // data for a 30782f9 section, fall back to that commit's content.
   const legacy = servicePages30782f9Fallback[cmsPage.slug] || {};
   const page = withImageFallbacks(cmsPage, legacy);
+  const seed = mapFallbackToPage(getServicePageFallback(cmsPage.slug));
+  page.faq = mergeFaqSection(page.faq, seed?.faq);
+  page.benefits = mergeSectionList(page.benefits, seed?.benefits, "items");
+  page.highlights = mergeSectionList(page.highlights, seed?.highlights, "items");
+  if (page.applications || seed?.applications) {
+    page.applications = mergeSectionList(page.applications, seed?.applications, "items");
+  }
 
   const financeBannerContent =
     page.intro?.[0]?.offer != null

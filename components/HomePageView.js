@@ -5,6 +5,11 @@ import FlooringWindowSection from "@/components/homev2/FlooringWindowSection";
 import CategoryCardsSection from "@/components/homev2/CategoryCardsSection";
 import FeaturedProjectsSection from "@/components/homev2/FeaturedProjectsSection";
 import { resolveLocalImage } from "@/lib/local-image";
+import {
+  mergeCategoryCards,
+  mergeFaqSection,
+  mergeSectionList,
+} from "@/lib/merge-legacy-lists";
 
 // Swap CMS /images paths that are missing from /public (e.g. 58-Before.webp ->
 // 58-Before.jpg) so no homepage image 404s.
@@ -37,8 +42,12 @@ export default function HomePageView({ cms, staticSections }) {
   const heroContent = pick("heroContent", "heroContent");
   const federalContent = pick("federalContent", "federalContent");
   const flooringWindowContent = pick("flooringWindowContent", "flooringWindowContent");
-  const categoryCardsContent = pick("categoryCardsContent", "categoryCardsContent");
-  const featuredProjectsContent = pick("featuredProjectsContent", "featuredProjectsContent");
+  const categoryCardsContent = fixLocalImages(
+    mergeCategoryCards(cms?.categoryCardsContent, staticSections.categoryCardsContent),
+  );
+  const featuredProjectsContent = fixLocalImages(
+    mergeSectionList(cms?.featuredProjectsContent, staticSections.featuredProjectsContent, "projects"),
+  );
   const howWeManageProjectsContent = pick("howWeManageProjectsContent", "howWeManageProjectsContent");
   // 30782f9 used ExploreVideosSection here as "Educational Videos" with a single tab
   // (the tab bar is hidden when there is only one). Strapi homepage.videos currently has
@@ -46,14 +55,18 @@ export default function HomePageView({ cms, staticSections }) {
   // Keep the 30782f9 content and design in this slot.
   const videosContent = staticSections.videosContent;
   const googleReviewsContent = pick("googleReviewsContent", "googleReviewsContent");
-  const brandsContent = pick("brandsContent", "brandsContent");
-  const beforeAfterContent = pick("beforeAfterContent", "beforeAfterContent");
+  const brandsContent = fixLocalImages(
+    mergeSectionList(cms?.brandsContent, staticSections.brandsContent, "logos"),
+  );
+  const beforeAfterContent = fixLocalImages(
+    mergeSectionList(cms?.beforeAfterContent, staticSections.beforeAfterContent, "projects"),
+  );
   const offersContent = pick("offersContent", "offersContent");
   const educationalResourcesContent = pick(
     "educationalResourcesContent",
     "educationalResourcesContent",
   );
-  const faqContent = pick("faqContent", "faqContent");
+  const faqContent = mergeFaqSection(cms?.faqContent, staticSections.faqContent);
   const ctaContent = pick("ctaContent", "ctaContent");
 
   const marqueeItems = federalContent?.[0]?.marqueeItems;
