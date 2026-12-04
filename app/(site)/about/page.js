@@ -1,2 +1,3 @@
-export { metadata } from "../about-us/page";
-export { default } from "../about-us/page";
+export { default, generateMetadata } from "../about-us/page";
+
+export const revalidate = 300;

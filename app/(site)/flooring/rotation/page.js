@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import CloseoutProductDetailPage from "@/components/CloseoutProductDetailPage";
 import { getCloseoutProductDetail } from "@/lib/strapi/closeout";
+import rotationPage from "@/data/pages/flooring-rotation";
 
 export const dynamic = "force-dynamic";
 
@@ -47,10 +48,11 @@ const ctaContent = [
 
 export async function generateMetadata() {
   const detail = await getCloseoutProductDetail(slug);
-  if (!detail) return { title: "Rotation LVP Flooring | FMP Flooring" };
+  const product = detail?.product || {};
+  // 30782f9 title/description unless Strapi detailContent sets seoTitle/seoDescription.
   return {
-    title: `${detail.product.name} | FMP Flooring`,
-    description: detail.product.specs || undefined,
+    title: product.seoTitle || rotationPage.metadata.title,
+    description: product.seoDescription || rotationPage.metadata.description,
   };
 }
 

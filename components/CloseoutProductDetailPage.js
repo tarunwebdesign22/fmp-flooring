@@ -156,6 +156,9 @@ function ProductEstimateForm({ productName }) {
 }
 
 export default function CloseoutProductDetailPage({ product, testimonialsContent, ctaContent }) {
+  // Products without a full detail record (only rotation has one today) must still render.
+  const productInfo = Array.isArray(product.productInfo) ? product.productInfo : [];
+  const faqItems = Array.isArray(product.faq) ? product.faq : [];
   const [activeImage, setActiveImage] = useState(product.gallery?.[0] || product.image);
   const { quantity, loading: stockLoading } = useStockQuantity(product.stockName || product.name);
 
@@ -256,10 +259,11 @@ export default function CloseoutProductDetailPage({ product, testimonialsContent
                 </div>
               </div>
 
+              {productInfo.length ? (
               <div className="mt-6 rounded-xl border border-grey/70 bg-white p-5 sm:p-6">
                 <h2 className="text-lg font-bold text-blue">Product info</h2>
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {product.productInfo.map((item) => (
+                  {productInfo.map((item) => (
                     <div key={item.label} className="rounded-lg bg-greylight px-4 py-3">
                       <dt className="text-[11px] font-bold uppercase tracking-wide text-blue/50">
                         {item.label}
@@ -269,6 +273,7 @@ export default function CloseoutProductDetailPage({ product, testimonialsContent
                   ))}
                 </dl>
               </div>
+              ) : null}
 
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
@@ -297,7 +302,7 @@ export default function CloseoutProductDetailPage({ product, testimonialsContent
         </div>
       </section>
 
-      <FaqSection content={[{ title: "FAQS", items: product.faq }]} />
+      {faqItems.length ? <FaqSection content={[{ title: "FAQS", items: faqItems }]} /> : null}
 
       {ctaContent ? (
         <section className="relative isolate overflow-hidden">

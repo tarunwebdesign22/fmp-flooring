@@ -6,8 +6,6 @@ import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
 export default function CommercialProjectDetailPage({ project }) {
   if (!project) return null;
 
-  const displayTitle = project.listTitle || project.title;
-
   const sectionHref = project.sectionHref || "/commercial";
   const sectionLabel = project.sectionLabel || "Commercial Projects";
   const eyebrow = project.eyebrow || (sectionHref.includes("residential") ? "Residential Project" : "Commercial Project");
@@ -15,15 +13,15 @@ export default function CommercialProjectDetailPage({ project }) {
 
   const galleryImages = (project.images || []).map((src, index) => ({
     src,
-    alt: `${displayTitle} ${projectKind} flooring project photo ${index + 1}`,
+    alt: `${project.title} ${projectKind} flooring project photo ${index + 1}`,
   }));
 
   const galleryContent = galleryImages.length
     ? [
         {
           eyebrow: "Project Gallery",
-          title: `${displayTitle} Installation Photos`,
-          description: `Photos from the ${displayTitle} ${projectKind} flooring project.`,
+          title: `${project.title} Installation Photos`,
+          description: `Photos from the ${project.title} ${projectKind} flooring project.`,
           images: galleryImages,
         },
       ]
@@ -56,7 +54,7 @@ export default function CommercialProjectDetailPage({ project }) {
             {eyebrow}
           </p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl lg:text-5xl">
-            {displayTitle}
+            {project.title}
           </h1>
           {project.description ? (
             <p className="mt-5 max-w-3xl text-base leading-7 text-white/90 sm:text-lg">
@@ -76,7 +74,7 @@ export default function CommercialProjectDetailPage({ project }) {
             <span className="mx-2" aria-hidden="true">
               /
             </span>
-            <span className="text-white">{displayTitle}</span>
+            <span className="text-white">{project.title}</span>
           </nav>
         </div>
       </section>
@@ -139,7 +137,7 @@ export default function CommercialProjectDetailPage({ project }) {
               <div className="relative aspect-[4/5] sm:aspect-[5/6]">
                 <Image
                   src={featuredImage}
-                  alt={`${displayTitle} ${projectKind} flooring project`}
+                  alt={`${project.title} ${projectKind} flooring project`}
                   fill
                   priority
                   className="object-cover"

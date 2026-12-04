@@ -1,16 +1,16 @@
 import AreasWeServeSection from "@/components/AreasWeServeSection";
 import Footer from "@/components/homev2/Footer";
 import Header from "@/components/homev2/Header";
+import { getSiteLayout } from "@/lib/cms/pages";
 
-export const dynamic = "force-dynamic";
-
-export default function SiteLayout({ children }) {
+export default async function SiteLayout({ children }) {
+  const { header, footer, areas } = await getSiteLayout();
   return (
     <>
-      <Header />
+      <Header {...header} />
       {children}
-      <AreasWeServeSection />
-      <Footer />
+      <AreasWeServeSection {...areas} />
+      <Footer settings={footer} />
     </>
   );
 }

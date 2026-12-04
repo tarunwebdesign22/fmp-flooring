@@ -1,58 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const serviceLinks = [
-  { label: "Carpet Broadloom", href: "/broadloom-carpet" },
-  { label: "Carpet Tile Flooring", href: "/carpet-tile" },
-  { label: "Ceramic Flooring", href: "/ceramic" },
-  { label: "Custom Bathroom Remodel", href: "/custom-bathroom-remodel" },
-  { label: "Rubber Flooring", href: "/rubber" },
-  { label: "Hardwood Flooring", href: "/hardwood" },
-  { label: "Laminate Flooring", href: "/laminate" },
-  { label: "Luxury Vinyl Plank", href: "/lvp" },
-  { label: "Vinyl Composition Tile", href: "/vct" },
-];
-
-const usefulLinks = [
-  { label: "About us", href: "/about-us" },
-  { label: "Commercial Projects", href: "/commercial" },
-  { label: "Residential Projects", href: "/residential" },
-  { label: "Contact us", href: "/contact-us" },
-  { label: "In Stock Specials", href: "/in-stock-specials" },
-  { label: "Blogs", href: "/blog" },
-];
-
-const proSolutionsLinks = [
-  { label: "Residential Home Builders", href: "#" },
-  { label: "Property Management", href: "#" },
-  { label: "Real Estate Agents", href: "#" },
-  { label: "Contractors & Trade Pros", href: "#" },
-  { label: "Commercial Managers", href: "#" },
-  { label: "Flooring & Carpet Outlets", href: "#" },
-];
-
-const certifications = [
-  {
-    src: "/images/certifications/Made-USA-150x150.webp",
-    alt: "Made in USA",
-  },
-  {
-    src: "/images/certifications/Licensed-Bonded-Insured-150x150.webp",
-    alt: "Licensed, Bonded & Insured",
-  },
-  {
-    src: "/images/certifications/Locally-Owned-150x150.webp",
-    alt: "Locally Owned",
-  },
-  {
-    src: "/images/certifications/minority-owned.webp",
-    alt: "Minority Owned Business",
-  },
-  // {
-  //   src: "/images/certifications/2-1-150x150.webp",
-  //   alt: "Certification badge",
-  // },
-];
+import { footerDefaults } from "@/data/site-layout";
 
 function SectionHeading({ children }) {
   return (
@@ -130,27 +78,28 @@ function MailIcon() {
 
 export default function Footer({ settings } = {}) {
   const year = new Date().getFullYear();
-  const logoSrc = settings?.logo || "/images/FMP-Flooring-fiNAL-lOGO-White-1-227x300.png";
+  const logoSrc = settings?.logo || footerDefaults.logo;
   const blurb =
-    settings?.blurb ||
-    "We are a fully licensed, bonded, and insured flooring service provider trusted for a wide range of federal and state projects.";
+    settings?.blurb || footerDefaults.blurb;
   const facebookUrl =
-    settings?.facebookUrl || "https://www.facebook.com/people/FMP-Flooring/100084480100386/";
-  const instagramUrl = settings?.instagramUrl || "https://www.instagram.com/fmpflooring/";
-  const youtubeUrl = settings?.youtubeUrl || "https://www.youtube.com/@furnishmyplace4954";
-  const serviceLinkList = settings?.serviceLinks?.length ? settings.serviceLinks : serviceLinks;
-  const usefulLinkList = settings?.usefulLinks?.length ? settings.usefulLinks : usefulLinks;
+    settings?.facebookUrl || footerDefaults.facebookUrl;
+  const instagramUrl = settings?.instagramUrl || footerDefaults.instagramUrl;
+  const youtubeUrl = settings?.youtubeUrl || footerDefaults.youtubeUrl;
+  const serviceLinkList = settings?.serviceLinks?.length ? settings.serviceLinks : footerDefaults.serviceLinks;
+  const usefulLinkList = settings?.usefulLinks?.length ? settings.usefulLinks : footerDefaults.usefulLinks;
   const proLinkList = settings?.proSolutionsLinks?.length
     ? settings.proSolutionsLinks
-    : proSolutionsLinks;
-  const certificationList = settings?.certifications?.length ? settings.certifications : certifications;
-  const contactAddress = settings?.address || "4013 Dearborn Pl, Concord, NC 28027, United States";
-  const contactPhone = settings?.phone || "+1 9802521648";
-  const contactPhoneHref = settings?.phoneHref || "tel:+19802521648";
-  const contactEmail = settings?.email || "flooring@furnishmyplace.com";
-  const copyrightName = settings?.copyrightName || "FMP Flooring LLC";
-  const developerName = settings?.developerName || "Tech2Globe";
-  const developerHref = settings?.developerHref || "https://tech2globe.com/";
+    : footerDefaults.proSolutionsLinks;
+  const certificationList = settings?.certifications?.length
+    ? settings.certifications
+    : footerDefaults.certifications;
+  const contactAddress = settings?.address || footerDefaults.address;
+  const contactPhone = settings?.phone || footerDefaults.phone;
+  const contactPhoneHref = settings?.phoneHref || footerDefaults.phoneHref;
+  const contactEmail = settings?.email || footerDefaults.email;
+  const copyrightName = settings?.copyrightName || footerDefaults.copyrightName;
+  const developerName = settings?.developerName || footerDefaults.developerName;
+  const developerHref = settings?.developerHref || footerDefaults.developerHref;
 
   return (
     <footer className="mt-auto bg-blue text-white">

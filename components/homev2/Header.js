@@ -50,10 +50,11 @@ export default function Header({
   ctaHref = "/in-stock-specials",
   primaryLinks,
   resourceLinks,
+  menuSections,
 }) {
   const menu = useMemo(
-    () => buildHeaderMenu(primaryLinks, resourceLinks),
-    [primaryLinks, resourceLinks],
+    () => buildHeaderMenu(primaryLinks, resourceLinks, menuSections),
+    [primaryLinks, resourceLinks, menuSections],
   );
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
