@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaSection from "@/components/CtaSection";
 import FederalMarquee from "@/components/FederalMarquee";
-import { getBlogPostBySlug, getPublishedBlogPosts, STRAPI_URL } from "@/lib/strapi";
+import { getBlogPostBySlug, getPublishedBlogPosts, isLegacyWpUrl, STRAPI_URL } from "@/lib/strapi";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +52,8 @@ function ArrowIcon() {
 function getBlockImage(block) {
   const media = block.image;
   const image = Array.isArray(media) ? media[0] : media;
-  const url = image?.url || block.imageUrl;
+  const legacy = isLegacyWpUrl(block.imageUrl) ? null : block.imageUrl;
+  const url = image?.url || legacy;
 
   if (!url) return null;
   return url.startsWith("http") ? url : `${STRAPI_URL}${url}`;
