@@ -40,7 +40,11 @@ export default function HomePageView({ cms, staticSections }) {
   const categoryCardsContent = pick("categoryCardsContent", "categoryCardsContent");
   const featuredProjectsContent = pick("featuredProjectsContent", "featuredProjectsContent");
   const howWeManageProjectsContent = pick("howWeManageProjectsContent", "howWeManageProjectsContent");
-  const videosContent = pick("videosContent", "videosContent");
+  // 30782f9 used ExploreVideosSection here as "Educational Videos" with a single tab
+  // (the tab bar is hidden when there is only one). Strapi homepage.videos currently has
+  // Showroom / Warehouse / Installations / Testimonials, which that commit did not show.
+  // Keep the 30782f9 content and design in this slot.
+  const videosContent = staticSections.videosContent;
   const googleReviewsContent = pick("googleReviewsContent", "googleReviewsContent");
   const brandsContent = pick("brandsContent", "brandsContent");
   const beforeAfterContent = pick("beforeAfterContent", "beforeAfterContent");
@@ -56,8 +60,9 @@ export default function HomePageView({ cms, staticSections }) {
 
   // Section set and order intentionally match commit 30782f9 (approved design).
   // Sections main added (federal contractor, services, process, founder, highlights,
-  // comparison, team, testimonials, latest projects, educational videos, quote CTA)
-  // are not rendered. Their CMS data is still loaded so they can be re-enabled later.
+  // comparison, team, testimonials, latest projects, EducationalVideosSection, quote CTA)
+  // are not rendered. 30782f9 Educational Videos is ExploreVideosSection in this position.
+  // CMS data for the unused sections is still loaded so they can be re-enabled later.
   return (
     <main className="flex flex-1 flex-col">
       <FederalMarquee items={marqueeItems} />
