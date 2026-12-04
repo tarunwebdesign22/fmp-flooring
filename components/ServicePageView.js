@@ -14,32 +14,53 @@ import {
   ServiceApplicationsSection,
   ServiceCompareSection,
   ServiceInstallSection,
-  ServiceProcessIntroSection,
   ServiceTipsSection,
 } from "@/components/ServicePageSections";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import { servicePages30782f9Fallback } from "@/data/service-pages-30782f9-fallback";
+
+const hasItems = (content, key = "items") => Boolean(content?.[0]?.[key]?.length);
 
 export default function ServicePageView({ page }) {
   if (!page) return null;
+
+  // Section set/order matches commit 30782f9. CMS content wins; where Strapi has no
+  // data for a 30782f9 section, fall back to that commit's content.
+  const legacy = servicePages30782f9Fallback[page.slug] || {};
 
   const financeBannerContent =
     page.intro?.[0]?.offer != null
       ? [
           {
-            backgroundImage: page.benefits?.[0]?.backgroundImage || "/images/finance-banner-001.webp",
+            ...(legacy.financeBannerContent?.[0] || {}),
+            backgroundImage:
+              page.benefits?.[0]?.backgroundImage ||
+              legacy.financeBannerContent?.[0]?.backgroundImage ||
+              "/images/finance-banner-001.webp",
             offer: page.intro[0].offer,
           },
         ]
-      : null;
+      : legacy.financeBannerContent || null;
 
   const testimonialsContent = page.install?.[0]?.testimonial
     ? [
         {
-          quote: page.install[0].testimonial,
-          author: page.install[0].testimonialAuthor,
+          ...(legacy.testimonialsContent?.[0] || {}),
+          items: [
+            {
+              quote: page.install[0].testimonial,
+              author: page.install[0].testimonialAuthor,
+            },
+          ],
         },
       ]
-    : null;
+    : legacy.testimonialsContent || null;
+
+  const offersContent = hasItems(page.offers, "offers") ? page.offers : legacy.offersContent || null;
+
+  const commercialProjectsContent = hasItems(page.commercialProjects)
+    ? page.commercialProjects
+    : legacy.commercialProjectsContent || null;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -49,14 +70,13 @@ export default function ServicePageView({ page }) {
       {financeBannerContent ? <FinanceBannerSection content={financeBannerContent} /> : null}
       {page.benefits ? <ServiceBenefitsSection content={page.benefits} /> : null}
       {page.highlights ? <ServiceHighlightsStrip content={page.highlights} /> : null}
-      {page.process ? <ServiceProcessIntroSection content={page.process} /> : null}
-      {page.offers ? <OffersSliderSection content={page.offers} /> : null}
+      {offersContent ? <OffersSliderSection content={offersContent} /> : null}
       {page.tips ? <ServiceTipsSection content={page.tips} /> : null}
       {page.applications ? <ServiceApplicationsSection content={page.applications} /> : null}
       {page.compare ? <ServiceCompareSection content={page.compare} /> : null}
       {page.install ? <ServiceInstallSection content={page.install} /> : null}
-      {page.commercialProjects ? (
-        <CommercialProjectsSection content={page.commercialProjects} />
+      {commercialProjectsContent ? (
+        <CommercialProjectsSection content={commercialProjectsContent} />
       ) : null}
       {testimonialsContent ? <TestimonialsSection content={testimonialsContent} /> : null}
       {page.faq ? <FaqSection content={page.faq} /> : null}
