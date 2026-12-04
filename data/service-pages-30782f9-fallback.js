@@ -1,4 +1,5 @@
-/* Section content from commit 30782f9 (approved design), used only when Strapi has no data for that section. */
+/* Section content and image paths from commit 30782f9 (approved design).
+   Used only when Strapi has no data for a section or points at a missing /images file. */
 
 export const servicePages30782f9Fallback = {
   "lvp": {
@@ -115,7 +116,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/lvp-update-banner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/lvp-gallery/lvp-gallery-1.webp",
+          "alt": "Luxury vinyl plank flooring in a modern space"
+        },
+        {
+          "src": "/images/lvp-gallery/lvp-gallery-2.webp",
+          "alt": "Urban Pine luxury vinyl plank flooring"
+        },
+        {
+          "src": "/images/lvp-gallery/lvp-gallery-3.webp",
+          "alt": "Bloomington Oak LVP flooring"
+        },
+        {
+          "src": "/images/lvp-gallery/lvp-gallery-4.webp",
+          "alt": "Caramel luxury vinyl plank flooring"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/lvp-gallery/why-choose-luxury-flooring.webp"
+    },
+    "installImages": {
+      "image": "/images/lvp-gallery/Professional-Luxury-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "hardwood": {
     "financeBannerContent": [
@@ -231,7 +274,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/hardwood-gallery/hardwood-flooring-banner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/hardwood-gallery/hardwood-gallery-1.webp",
+          "alt": "Hardwood flooring in an elegant dining room"
+        },
+        {
+          "src": "/images/hardwood-gallery/hardwood-gallery-2.webp",
+          "alt": "Professional hardwood flooring installation"
+        },
+        {
+          "src": "/images/hardwood-gallery/hardwood-gallery-3.webp",
+          "alt": "Wide-plank hardwood flooring in a modern living space"
+        },
+        {
+          "src": "/images/hardwood-gallery/hardwood-gallery-4.webp",
+          "alt": "Hardwood flooring installation in progress"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/hardwood-gallery/hardwood-WhyChoose-Image.webp"
+    },
+    "installImages": {
+      "image": "/images/hardwood-gallery/Professional-Hardwood-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "laminate": {
     "financeBannerContent": [
@@ -347,7 +432,53 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/laminate-mainbanner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/about-laminate.webp",
+          "alt": "Wood-look laminate flooring in a modern living space"
+        },
+        {
+          "src": "/images/laminate-gallery/Professional-Laminate-Flooring-Installation.png.webp",
+          "alt": "Professional laminate flooring installation"
+        },
+        {
+          "src": "/images/laminate-gallery/Laminating-Services-installation.png.webp",
+          "alt": "Laminate flooring installation in progress"
+        },
+        {
+          "src": "/images/laminate-installing.webp",
+          "alt": "Laminate flooring being installed"
+        },
+        {
+          "src": "/images/laminate-gallery/1.jpg",
+          "alt": "Installed laminate flooring showcase"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/laminate-whychhose-image.webp"
+    },
+    "installImages": {
+      "image": "/images/laminate-installing.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "rubber": {
     "financeBannerContent": [
@@ -463,7 +594,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/rubber-gallery/rubber-flooring-banner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/rubber-gallery/rubber-flooring-gallery-1.webp",
+          "alt": "Rubber flooring in a school playground"
+        },
+        {
+          "src": "/images/rubber-gallery/rubber-flooring-gallery-2.webp",
+          "alt": "Rubber flooring in a commercial gym"
+        },
+        {
+          "src": "/images/rubber-gallery/rubber-flooring-gallery-3.webp",
+          "alt": "Speckled rubber flooring in a modern interior"
+        },
+        {
+          "src": "/images/rubber-gallery/rubber-flooring-gallery-4.webp",
+          "alt": "Professional rubber flooring installation in a gym"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/rubber-gallery/why-choose-rubber-flooring.webp"
+    },
+    "installImages": {
+      "image": "/images/rubber-gallery/Professional-Rubber-Flooring-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "ceramic": {
     "financeBannerContent": [
@@ -579,7 +752,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/ceramic-mainbanner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/ceramic-gallery/ceramic-gallery-image-1.webp",
+          "alt": "Ceramic tile flooring in a modern living room"
+        },
+        {
+          "src": "/images/ceramic-gallery/ceramic-gallery-image-2.webp",
+          "alt": "Large-format ceramic tile in a commercial lounge"
+        },
+        {
+          "src": "/images/ceramic-gallery/ceramic-gallery-image-3.webp",
+          "alt": "Professional ceramic tile flooring installation"
+        },
+        {
+          "src": "/images/ceramic-gallery/ceramic-gallery-image-4.webp",
+          "alt": "Ceramic tile flooring showcase"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/ceramic-gallery/Ceramic-WhyChoose.webp"
+    },
+    "installImages": {
+      "image": "/images/ceramic-gallery/Professional-Ceramic-Flooring-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "carpet-tile": {
     "financeBannerContent": [
@@ -695,7 +910,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/carpet-tile-gallery/Carpet-Tile-Banner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/carpet-tile-gallery/carpet-tile-gallery-1.webp",
+          "alt": "Modular carpet tile flooring in a commercial office"
+        },
+        {
+          "src": "/images/carpet-tile-gallery/carpet-tile-gallery-2.webp",
+          "alt": "Professional carpet tile flooring installation"
+        },
+        {
+          "src": "/images/carpet-tile-gallery/carpet-tile-gallery-3.webp",
+          "alt": "Carpet tile installation in progress"
+        },
+        {
+          "src": "/images/carpet-tile-gallery/carpet-tile-gallery-4.webp",
+          "alt": "Carpet tile flooring installation services"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/carpet-tile-gallery/why-choose-carpet-flooring.webp"
+    },
+    "installImages": {
+      "image": "/images/carpet-tile-gallery/Professional-Carpet-Tile-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "broadloom-carpet": {
     "financeBannerContent": [
@@ -811,7 +1068,49 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/carpet-broadloom-gallery/Broadloom-Carpet-Main-Banner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/carpet-broadloom-gallery/Broadloom-Gallery-Image-1.webp",
+          "alt": "Broadloom carpet in a modern living room"
+        },
+        {
+          "src": "/images/carpet-broadloom-gallery/Broadloom-Gallery-Image-2.webp",
+          "alt": "Cream broadloom carpet in a bright living space"
+        },
+        {
+          "src": "/images/carpet-broadloom-gallery/Broadloom-Gallery-Image-3.webp",
+          "alt": "Textured broadloom carpet flooring showcase"
+        },
+        {
+          "src": "/images/carpet-broadloom-gallery/Broadloom-Gallery-Image-4.webp",
+          "alt": "Broadloom carpet in a stylish residential interior"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/carpet-broadloom-gallery/why-choose-broadloom-flooring.webp"
+    },
+    "installImages": {
+      "image": "/images/carpet-broadloom-gallery/Professional-Broadloom-Image.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   },
   "vct": {
     "financeBannerContent": [
@@ -927,6 +1226,48 @@ export const servicePages30782f9Fallback = {
           }
         ]
       }
-    ]
+    ],
+    "heroImages": {
+      "slides": [
+        {
+          "backgroundImage": "/images/vct-mainbanner.webp"
+        },
+        {
+          "backgroundImage": "/images/finance-banner-001.webp"
+        }
+      ]
+    },
+    "introImages": {
+      "images": [
+        {
+          "src": "/images/vct-gallery/vct-gallery-1.webp",
+          "alt": "Vinyl composition tile flooring in a commercial dining space"
+        },
+        {
+          "src": "/images/vct-gallery/vct-gallery-2.webp",
+          "alt": "VCT flooring in a commercial corridor"
+        },
+        {
+          "src": "/images/vct-gallery/vct-gallery-3.webp",
+          "alt": "Professional VCT flooring installation"
+        },
+        {
+          "src": "/images/vct-gallery/vct-gallery-4.webp",
+          "alt": "Installed vinyl composition tile flooring"
+        }
+      ]
+    },
+    "benefitsImages": {
+      "backgroundImage": "/images/vct-gallery/vct-bg-image.webp"
+    },
+    "installImages": {
+      "image": "/images/vct-gallery/Professional-VCT.webp"
+    },
+    "tipsImages": {
+      "backgroundImage": "/images/Maintenance-Tips-Banner-Image.webp"
+    },
+    "ctaImages": {
+      "backgroundImage": "/images/Hero-Image.jpg"
+    }
   }
 };

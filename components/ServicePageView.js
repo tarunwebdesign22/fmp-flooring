@@ -18,15 +18,102 @@ import {
 } from "@/components/ServicePageSections";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import { servicePages30782f9Fallback } from "@/data/service-pages-30782f9-fallback";
+import { resolveLocalImage } from "@/lib/local-image";
 
 const hasItems = (content, key = "items") => Boolean(content?.[0]?.[key]?.length);
 
-export default function ServicePageView({ page }) {
-  if (!page) return null;
+function withImageFallbacks(page, legacy) {
+  const pick = (list, index) => (list?.length ? list[index % list.length] : undefined);
+  const out = { ...page };
+
+  if (page.hero?.[0]?.slides) {
+    out.hero = [
+      {
+        ...page.hero[0],
+        slides: page.hero[0].slides.map((slide, i) => ({
+          ...slide,
+          backgroundImage: resolveLocalImage(
+            slide.backgroundImage,
+            pick(legacy.heroImages?.slides, i)?.backgroundImage,
+          ),
+        })),
+      },
+    ];
+  }
+  if (page.intro?.[0]?.images) {
+    out.intro = [
+      {
+        ...page.intro[0],
+        images: page.intro[0].images.map((img, i) => ({
+          ...img,
+          src: resolveLocalImage(img.src, pick(legacy.introImages?.images, i)?.src),
+        })),
+      },
+    ];
+  }
+  if (page.benefits?.[0]) {
+    out.benefits = [
+      {
+        ...page.benefits[0],
+        backgroundImage: resolveLocalImage(
+          page.benefits[0].backgroundImage,
+          legacy.benefitsImages?.backgroundImage,
+        ),
+      },
+    ];
+  }
+  if (page.tips?.[0]?.backgroundImage) {
+    out.tips = [
+      {
+        ...page.tips[0],
+        backgroundImage: resolveLocalImage(page.tips[0].backgroundImage, legacy.tipsImages?.backgroundImage),
+      },
+    ];
+  }
+  if (page.install?.[0]) {
+    out.install = [
+      { ...page.install[0], image: resolveLocalImage(page.install[0].image, legacy.installImages?.image) },
+    ];
+  }
+  if (page.cta?.[0]?.backgroundImage) {
+    out.cta = [
+      { ...page.cta[0], backgroundImage: resolveLocalImage(page.cta[0].backgroundImage, legacy.ctaImages?.backgroundImage) },
+    ];
+  }
+  if (page.offers?.[0]?.offers) {
+    const legacyOffers = legacy.offersContent?.[0]?.offers;
+    out.offers = [
+      {
+        ...page.offers[0],
+        offers: page.offers[0].offers.map((offer, i) => ({
+          ...offer,
+          image: resolveLocalImage(offer.image, pick(legacyOffers, i)?.image),
+        })),
+      },
+    ];
+  }
+  if (page.commercialProjects?.[0]?.items) {
+    const legacyItems = legacy.commercialProjectsContent?.[0]?.items;
+    out.commercialProjects = [
+      {
+        ...page.commercialProjects[0],
+        items: page.commercialProjects[0].items.map((item, i) => ({
+          ...item,
+          image: resolveLocalImage(item.image, pick(legacyItems, i)?.image),
+        })),
+      },
+    ];
+  }
+  return out;
+}
+
+export default function ServicePageView({ page: cmsPage }) {
+  if (!cmsPage) return null;
 
   // Section set/order matches commit 30782f9. CMS content wins; where Strapi has no
   // data for a 30782f9 section, fall back to that commit's content.
-  const legacy = servicePages30782f9Fallback[page.slug] || {};
+  const legacy = servicePages30782f9Fallback[cmsPage.slug] || {};
+  const page = withImageFallbacks(cmsPage, legacy);
 
   const financeBannerContent =
     page.intro?.[0]?.offer != null

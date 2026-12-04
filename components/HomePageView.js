@@ -4,6 +4,17 @@ import HeroSectionCopy from "@/components/homev2/HeroSectionCopy";
 import FlooringWindowSection from "@/components/homev2/FlooringWindowSection";
 import CategoryCardsSection from "@/components/homev2/CategoryCardsSection";
 import FeaturedProjectsSection from "@/components/homev2/FeaturedProjectsSection";
+import { resolveLocalImage } from "@/lib/local-image";
+
+// Swap CMS /images paths that are missing from /public (e.g. 58-Before.webp ->
+// 58-Before.jpg) so no homepage image 404s.
+function fixLocalImages(value) {
+  if (Array.isArray(value)) return value.map(fixLocalImages);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fixLocalImages(v)]));
+  }
+  return typeof value === "string" && value.startsWith("/images/") ? resolveLocalImage(value) : value;
+}
 
 const HowWeManageProjectsSection = dynamic(() =>
   import("@/components/homev2/HowWeManageProjectsSection"),
@@ -21,7 +32,7 @@ const CtaSection = dynamic(() => import("@/components/homev2/CtaSection"));
 
 export default function HomePageView({ cms, staticSections }) {
   const pick = (cmsKey, staticKey) =>
-    cms?.[cmsKey]?.length ? cms[cmsKey] : staticSections[staticKey];
+    cms?.[cmsKey]?.length ? fixLocalImages(cms[cmsKey]) : staticSections[staticKey];
 
   const heroContent = pick("heroContent", "heroContent");
   const federalContent = pick("federalContent", "federalContent");
