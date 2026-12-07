@@ -254,7 +254,49 @@ function CloseIcon() {
   );
 }
 
-function ProductCard({ product, onQuickView, stockMap, stockLoading }) {
+/** Price cells for one section: lines tagged with that collection, else untagged, else the first tagged group. */
+function pricesFor(product, collectionId) {
+  const lines = product.priceLines || [];
+  const forCollection = lines.filter((l) => l.collection === collectionId);
+  if (forCollection.length) return forCollection;
+  const untagged = lines.filter((l) => !l.collection);
+  if (untagged.length) return untagged;
+  const first = lines.find((l) => l.collection)?.collection;
+  return first ? lines.filter((l) => l.collection === first) : [];
+}
+
+function PriceBlock({ lines, size = "card" }) {
+  if (!lines?.length) return null;
+  const isLarge = size === "modal";
+  return (
+    <div
+      aria-label="Pricing"
+      className={`flex overflow-hidden rounded-lg border border-grey/80 bg-greylight/60 text-center ${
+        isLarge ? "mt-5" : "mt-3"
+      }`}
+    >
+      {lines.map((line, index) => (
+        <div
+          key={`${line.label || "price"}-${index}`}
+          className={`flex min-w-0 flex-1 flex-col items-center justify-center px-2 ${
+            isLarge ? "py-3" : "py-2"
+          } ${index > 0 ? "border-l border-grey/80" : ""}`}
+        >
+          {line.label ? (
+            <span className="text-[9px] font-bold uppercase leading-tight tracking-[0.08em] text-blue/55">
+              {line.label}
+            </span>
+          ) : null}
+          <span className={`font-extrabold leading-tight text-blue ${isLarge ? "text-base" : "text-sm"}`}>
+            {line.value}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ product, onQuickView, stockMap, stockLoading, collectionId }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-grey/70 bg-white shadow-[0_6px_24px_rgba(34,30,83,0.06)] transition-shadow hover:shadow-[0_12px_36px_rgba(34,30,83,0.12)]">
       <div className="relative aspect-[4/3] bg-greylight">
@@ -313,6 +355,7 @@ function ProductCard({ product, onQuickView, stockMap, stockLoading }) {
           ))}
         </div>
 
+        <PriceBlock lines={pricesFor(product, collectionId)} />
         <ProductPromoPanel />
       </div>
     </article>
@@ -355,7 +398,7 @@ function CollectionHeader({ collection, count }) {
   );
 }
 
-function ProductGrid({ products, onQuickView, stockMap, stockLoading }) {
+function ProductGrid({ products, onQuickView, stockMap, stockLoading, collectionId }) {
   return (
     <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-6">
       {products.map((product) => (
@@ -365,6 +408,7 @@ function ProductGrid({ products, onQuickView, stockMap, stockLoading }) {
             onQuickView={onQuickView}
             stockMap={stockMap}
             stockLoading={stockLoading}
+            collectionId={collectionId}
           />
         </li>
       ))}
@@ -444,6 +488,7 @@ function QuickViewModal({ product, onClose, stockMap, stockLoading }) {
             ))}
           </div>
 
+          <PriceBlock lines={pricesFor(product)} size="modal" />
           <ProductPromoPanel size="modal" />
 
           <Link
@@ -572,6 +617,7 @@ export default function CloseoutProductsSection({ collections, products }) {
               >
                 <CollectionHeader collection={collection} count={items.length} />
                 <ProductGrid
+                  collectionId={collection.id}
                   products={items}
                   onQuickView={setSelected}
                   stockMap={stockMap}
