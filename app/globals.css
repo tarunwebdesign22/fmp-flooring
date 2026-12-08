@@ -736,3 +736,16 @@ a {
     transition: none;
   }
 }
+
+/* Hero-form pages: the initial .page-loader waits for the form (see lib/formGate.js) and fades out */
+html.fmp-gate-done .page-loader[data-initial-loader] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+html.fmp-gate-ended .page-loader[data-initial-loader] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.fmp-gate-done .page-loader[data-initial-loader] { transition: none; }
+}

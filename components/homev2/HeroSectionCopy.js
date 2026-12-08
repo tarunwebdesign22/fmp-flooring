@@ -364,14 +364,14 @@ function HeroCopy({ section }) {
   );
 }
 
-function EstimateFormCard({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-homev2" }) {
+function EstimateFormCard({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-homev2", twin = "desktop" }) {
   return (
     <div
       className={`overflow-hidden rounded-2xl bg-white shadow-[0_16px_50px_rgba(0,0,0,0.35)] ${className}`}
     >
       <div className="h-1.5 w-full bg-teal" aria-hidden="true" />
       <div className="p-1.5 sm:p-2">
-        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" />
+        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" hero heroTwin={twin} />
       </div>
     </div>
   );
@@ -477,7 +477,7 @@ export default function HeroSectionCopy({ content }) {
       {/* Mobile: form below banner so the hero image stays uncluttered */}
       <div className="bg-greylight px-4 py-8 sm:px-8 lg:hidden">
         <div className="mx-auto w-full max-w-[26rem]">
-          <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2-mobile" />
+          <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2-mobile" twin="mobile" />
         </div>
       </div>
 

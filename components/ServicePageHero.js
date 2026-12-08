@@ -31,14 +31,14 @@ const benefitIcons = {
   ),
 };
 
-function EstimateForm({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-service" }) {
+function EstimateForm({ className = "", iframeId = "inline-qvI3LVdUNkwaVf8kgsKE-service", twin = "desktop" }) {
   return (
     <div
       className={`overflow-hidden rounded-2xl border border-white/40 bg-white/55 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md ${className}`}
     >
       <div className="h-1.5 w-full bg-teal" aria-hidden="true" />
       <div className="p-1.5 sm:p-2">
-        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" />
+        <LeadConnectorForm iframeId={iframeId} className="rounded-xl" hero heroTwin={twin} />
       </div>
     </div>
   );
@@ -318,6 +318,7 @@ export default function ServicePageHero({ content }) {
             <EstimateForm
               className="border-grey/40 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.12)] backdrop-blur-none"
               iframeId="inline-qvI3LVdUNkwaVf8kgsKE-service-mobile"
+              twin="mobile"
             />
           </div>
         </div>

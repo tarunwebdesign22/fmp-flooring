@@ -10,6 +10,23 @@ export default function InitialPageLoader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    const root = document.documentElement;
+    // Hero-form pages: the inline gate script (lib/formGate.js) decides when the loader goes
+    // (window load + hero form iframe load, hard cap), so no timers of our own here.
+    if (root.classList.contains("fmp-gate-ended")) {
+      setVisible(false);
+      return undefined;
+    }
+    if (root.classList.contains("fmp-gate")) {
+      const hideGate = () => setVisible(false);
+      window.addEventListener("fmp-gate-end", hideGate, { once: true });
+      const safety = window.setTimeout(hideGate, 4000);
+      return () => {
+        window.removeEventListener("fmp-gate-end", hideGate);
+        window.clearTimeout(safety);
+      };
+    }
+
     const startedAt = performance.now();
     let done = false;
 
@@ -41,5 +58,5 @@ export default function InitialPageLoader() {
 
   if (!visible) return null;
 
-  return <PageLoader />;
+  return <PageLoader initial />;
 }

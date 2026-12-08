@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export default function PageLoader({ label = "Loading" } = {}) {
+export default function PageLoader({ label = "Loading", initial = false } = {}) {
   return (
     <div
       className="page-loader"
@@ -8,6 +8,7 @@ export default function PageLoader({ label = "Loading" } = {}) {
       aria-live="polite"
       aria-busy="true"
       aria-label={label}
+      data-initial-loader={initial ? "true" : undefined}
     >
       <div className="page-loader__glow" aria-hidden="true" />
       <div className="page-loader__grain" aria-hidden="true" />

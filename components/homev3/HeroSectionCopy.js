@@ -366,6 +366,7 @@ function EstimateFormCard({ className = "" }) {
         <LeadConnectorForm
           iframeId="inline-qvI3LVdUNkwaVf8kgsKE-home"
           className="rounded-xl"
+          hero
         />
       </div>
     </div>
