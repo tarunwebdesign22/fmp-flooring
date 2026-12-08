@@ -232,7 +232,7 @@ export const closeoutProducts = [
   {
     "id": "fawn",
     "name": "Fawn",
-    "image": "/images/closeout/fawn.jpg",
+    "image": "/images/closeout/fawn-momentum.jpg",
     "specs": "20 MIL Waterproof 4 Side Painted Bevel 7.69″ × 60″ 5mm Unilin Locking System Attached Pad",
     "tags": [
       "20 MIL",
@@ -419,9 +419,7 @@ export const closeoutProducts = [
       "Waterproof",
       "7.5″ × 48″"
     ],
-    "collections": [
-      "20mil"
-    ],
+    "collections": [],
     "priceLines": [
       {
         "collection": "20mil",
@@ -439,9 +437,7 @@ export const closeoutProducts = [
       "Waterproof",
       "7″ × 48″"
     ],
-    "collections": [
-      "20mil"
-    ],
+    "collections": [],
     "priceLines": [
       {
         "collection": "20mil",
@@ -501,7 +497,6 @@ export const closeoutProducts = [
       "7.5″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -526,9 +521,7 @@ export const closeoutProducts = [
       "Waterproof",
       "7″ × 48″"
     ],
-    "collections": [
-      "20mil"
-    ],
+    "collections": [],
     "clearance": true,
     "priceLines": [
       {
@@ -548,7 +541,6 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -574,7 +566,6 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -600,7 +591,6 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -626,7 +616,6 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -652,7 +641,6 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "20mil",
       "clearance"
     ],
     "clearance": true,
@@ -773,8 +761,7 @@ export const closeoutProducts = [
       "7″ × 48″"
     ],
     "collections": [
-      "22mil-elite",
-      "22mil-wide"
+      "22mil-elite"
     ],
     "priceLines": [
       {
@@ -1123,7 +1110,6 @@ export const closeoutProducts = [
       "7.49″ × 47.28″"
     ],
     "collections": [
-      "laminate",
       "clearance"
     ],
     "clearance": true,
@@ -1266,9 +1252,7 @@ export const closeoutProducts = [
       "7.5″ × 75″",
       "7-Ply"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
@@ -1319,9 +1303,7 @@ export const closeoutProducts = [
       "7.5″ × 75″",
       "7-Ply"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
@@ -1346,9 +1328,7 @@ export const closeoutProducts = [
       "7″ Wide",
       "T&G"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
@@ -1373,9 +1353,7 @@ export const closeoutProducts = [
       "5″ Wide",
       "T&G"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
@@ -1400,9 +1378,7 @@ export const closeoutProducts = [
       "5″ Wide",
       "T&G"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
@@ -1427,9 +1403,7 @@ export const closeoutProducts = [
       "7″ Wide",
       "T&G"
     ],
-    "collections": [
-      "hardwood"
-    ],
+    "collections": [],
     "isNew": true,
     "priceLines": [
       {
