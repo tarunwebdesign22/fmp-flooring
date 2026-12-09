@@ -22,7 +22,7 @@ export default function OneDayShowerRemodelView({ content = {} }) {
       <section className="relative isolate min-h-[min(64vh,518px)] overflow-hidden bg-[#1c2430] text-white">
         <Image
           src={hero.image || FB.hero.image}
-          alt=""
+          alt={hero.imageAlt || ""}
           fill
           className="object-cover object-center"
           priority

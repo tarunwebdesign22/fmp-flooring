@@ -158,7 +158,7 @@ export function ServiceBenefitsSection({ content }) {
     <section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-[70px]">
       <Image
         src={backgroundImage}
-        alt=""
+        alt={section.backgroundAlt || ""}
         fill
         className="object-cover object-center"
         sizes="100vw"

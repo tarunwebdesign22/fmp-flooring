@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/ceramic.json";
 import CommercialProjectsSection from "@/components/CommercialProjectsSection";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
@@ -34,12 +37,12 @@ import { getServiceContent } from "@/lib/cms/pages";
 
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getServiceContent("ceramic");
   return metadata;
 }
 
-export default async function CeramicPage() {
+async function CeramicPage() {
   const { heroContent, introContent, simpleProcessContent, financeBannerContent, benefitsContent, highlightsContent, tipsContent, applicationsContent, compareContent, installContent, testimonialsContent, faqContent, offersContent, commercialProjectsContent, ctaContent } = await getServiceContent("ceramic");
   return (
     <main className="flex flex-1 flex-col">
@@ -62,5 +65,20 @@ export default async function CeramicPage() {
       <FederalMarquee />
       <CtaSection content={ctaContent} />
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/ceramic");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/ceramic.json) */
+export default function CeramicPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <CeramicPage {...props} />
+    </>
   );
 }

@@ -1,0 +1,158 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/vct#webpage",
+      "url": "https://fmpflooring.com/vct",
+      "name": "VCT Flooring in Concord, NC | Commercial VCT Flooring Installation",
+      "description": "Explore durable VCT flooring for commercial and institutional spaces. FMP Flooring provides vinyl composition tile, professional VCT installation, and flooring solutions.",
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/vct#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/vct#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/vct-mainbanner.webp"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/vct#service",
+      "name": "Commercial VCT Flooring Installation",
+      "serviceType": "Vinyl Composition Tile Flooring Supply and Installation",
+      "description": "FMP Flooring provides vinyl composition tile flooring solutions and professional VCT flooring installation for commercial and institutional spaces.",
+      "provider": {
+        "@type": "LocalBusiness",
+        "@id": "https://fmpflooring.com/#localbusiness",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/",
+        "telephone": "+1-980-252-1648",
+        "email": "flooring@furnishmyplace.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4013 Dearborn Pl",
+          "addressLocality": "Concord",
+          "addressRegion": "NC",
+          "postalCode": "28027",
+          "addressCountry": "US"
+        }
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/vct#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VCT Flooring",
+          "item": "https://fmpflooring.com/vct"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/vct#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does VCT stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT stands for Vinyl Composition Tile. It is a resilient flooring product commonly used in commercial, institutional, and high traffic environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is VCT flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT flooring is a resilient tile flooring material made primarily from vinyl resins and mineral fillers. VCT floor tiles are available in various colors and patterns and are commonly used in commercial and institutional spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is VCT flooring good for commercial use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. VCT flooring is commonly used in commercial and institutional facilities because it can provide durable performance, design flexibility, and practical maintenance for high traffic areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is VCT flooring waterproof?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT is moisture resistant but should not automatically be considered waterproof. Proper installation, maintenance, and moisture control are important, especially in areas exposed to water. Always follow the flooring manufacturer's specifications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does VCT flooring last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lifespan of VCT flooring depends on product quality, traffic, installation, maintenance, and facility conditions. Regular cleaning and proper maintenance can help extend the useful life of the flooring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does VCT flooring cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT flooring cost depends on the product, project size, existing flooring removal, subfloor preparation, installation requirements, and finishing work. FMP Flooring can provide a project specific estimate based on your facility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is VCT flooring easy to maintain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT flooring can be maintained with routine sweeping, cleaning, and periodic commercial floor care. Maintenance requirements vary based on traffic and facility use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can damaged VCT tiles be replaced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. One advantage of VCT floor tiles is that individual damaged tiles can often be replaced without removing the entire flooring system, provided matching replacement tiles are available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is VCT flooring commonly used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT flooring is commonly used in schools, healthcare facilities, offices, retail stores, government buildings, institutional facilities, and other commercial spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between VCT and LVT flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VCT and LVT are both resilient flooring products, but they differ in construction, appearance, performance characteristics, and typical applications. VCT is commonly selected for practical commercial applications, while LVT is often chosen for more realistic wood and stone designs and additional moisture resistance."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ function BlogCard({ post }) {
       <Link href={post.href} className="relative block aspect-[2/1] overflow-hidden bg-greylight">
         <Image
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt || post.title}
           fill
           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"

@@ -1,0 +1,84 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring"
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://fmpflooring.com/#business",
+      "name": "FMP Flooring LLC",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-980-252-1648",
+        "email": "flooring@furnishmyplace.com",
+        "contactType": "customer service",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://fmpflooring.com/contact-us#webpage",
+      "url": "https://fmpflooring.com/contact-us",
+      "name": "Contact Us | FMP Flooring",
+      "description": "Get in touch with FMP Flooring for flooring services, estimates, and order support.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "about": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/contact-us#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/contact-us#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact Us",
+          "item": "https://fmpflooring.com/contact-us"
+        }
+      ]
+    }
+  ]
+}

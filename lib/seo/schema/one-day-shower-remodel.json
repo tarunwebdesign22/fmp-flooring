@@ -1,0 +1,108 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/one-day-shower-remodel#webpage",
+      "url": "https://fmpflooring.com/one-day-shower-remodel",
+      "name": "One-Day Shower Remodel | North & South Carolina | FMP Flooring",
+      "description": "Bath Envy acrylic wall panels installed by FMP Flooring. Enjoy the beauty of tile and stone without the maintenance with fast installation, mold-resistant surfaces and low-maintenance bathroom shower solutions.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/one-day-shower-remodel#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/one-day-shower-remodel#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/oneday-remodelling-banner.webp"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/one-day-shower-remodel#service",
+      "name": "One-Day Shower Remodel",
+      "serviceType": [
+        "Acrylic Shower Wall Panel Installation",
+        "Bathroom Shower Remodeling",
+        "Grout-Free Shower Wall Installation",
+        "Acrylic Shower Surround Installation",
+        "Bathroom Wall Panel Replacement"
+      ],
+      "description": "FMP Flooring installs Bath Envy acrylic wall panels for bathroom shower remodeling. The available designs include Topsail Granite, Tanglewood, Carolina Dunes, Vision and Subway. These low-maintenance panels provide tile and stone-inspired finishes without traditional grout.",
+      "provider": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "Bath Envy"
+      },
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "North Carolina"
+        },
+        {
+          "@type": "State",
+          "name": "South Carolina"
+        }
+      ],
+      "image": [
+        "https://fmpflooring.com/images/oneday-remodelling-banner.webp",
+        "https://fmpflooring.com/images/bathroom-gallery/df5cb4_1aafeb0b06d84944a6ae69ae37a7ef9dmv2.jpg",
+        "https://fmpflooring.com/images/bathroom-acrylic/topsail/topsail-1.png",
+        "https://fmpflooring.com/images/bathroom-acrylic/tanglewood/tanglewood-1.jpeg",
+        "https://fmpflooring.com/images/bathroom-acrylic/carolina-dunes/carolina-dunes-1.jpg",
+        "https://fmpflooring.com/images/bathroom-acrylic/vision/vision-1.jpg",
+        "https://fmpflooring.com/images/bathroom-acrylic/subway/subway-1.jpg"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/one-day-shower-remodel#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "One-Day Shower Remodel",
+          "item": "https://fmpflooring.com/one-day-shower-remodel"
+        }
+      ]
+    }
+  ]
+}

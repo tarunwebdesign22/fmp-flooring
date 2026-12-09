@@ -75,7 +75,7 @@ export default function BrandsSection({ content }) {
                         <div className="flex h-28 items-center justify-center border border-grey/70 px-3 py-3 sm:h-32 sm:px-4 sm:py-4 lg:h-36 lg:px-5">
                           <Image
                             src={brand.logo}
-                            alt={brand.name}
+                            alt={brand.alt || brand.name}
                             width={220}
                             height={220}
                             className="h-20 w-auto max-w-[160px] object-contain sm:h-24 sm:max-w-[190px] lg:h-28 lg:max-w-[210px]"

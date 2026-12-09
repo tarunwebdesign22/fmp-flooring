@@ -1,0 +1,75 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "legalName": "FurnishMyPlace Flooring LLC",
+      "url": "https://fmpflooring.com/",
+      "logo": "https://fmpflooring.com/images/FMP-Flooring-fiNAL-lOGO-scaled.png",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      },
+      "description": "FMP Flooring is a flooring contractor and direct flooring wholesaler providing residential, commercial and large-scale flooring solutions."
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://fmpflooring.com/about-us#webpage",
+      "url": "https://fmpflooring.com/about-us",
+      "name": "About Us | FMP Flooring",
+      "description": "Learn about FMP Flooring, our experience, service quality, and customer-first approach.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "about": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/about-us#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/about-image.webp"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/about-us#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Us",
+          "item": "https://fmpflooring.com/about-us"
+        }
+      ]
+    }
+  ]
+}

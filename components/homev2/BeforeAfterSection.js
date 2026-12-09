@@ -36,7 +36,7 @@ function ArrowButton({ direction, onClick }) {
   );
 }
 
-function BeforeAfterSlider({ beforeImage, afterImage, active, label }) {
+function BeforeAfterSlider({ beforeImage, afterImage, beforeAlt, afterAlt, active, label }) {
   const containerRef = useRef(null);
   const [position, setPosition] = useState(50);
   const dragging = useRef(false);
@@ -84,7 +84,7 @@ function BeforeAfterSlider({ beforeImage, afterImage, active, label }) {
       >
         <Image
           src={afterImage}
-          alt={label ? `${label} after flooring transformation` : "After flooring transformation"}
+          alt={afterAlt || (label ? `${label} after flooring transformation` : "After flooring transformation")}
           fill
           className="object-cover"
           sizes="(max-width: 1024px) 100vw, 60vw"
@@ -97,7 +97,7 @@ function BeforeAfterSlider({ beforeImage, afterImage, active, label }) {
         >
           <Image
             src={beforeImage}
-            alt={label ? `${label} before flooring transformation` : "Before flooring transformation"}
+            alt={beforeAlt || (label ? `${label} before flooring transformation` : "Before flooring transformation")}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 60vw"
@@ -221,6 +221,8 @@ export default function BeforeAfterSection({ content }) {
                   <BeforeAfterSlider
                     beforeImage={project.beforeImage}
                     afterImage={project.afterImage}
+                    beforeAlt={project.beforeAlt}
+                    afterAlt={project.afterAlt}
                     label={project.label}
                     active={activeIndex === index}
                   />

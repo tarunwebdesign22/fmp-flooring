@@ -108,7 +108,7 @@ export default function Footer({ settings } = {}) {
           <Link href="/" aria-label="FMP Flooring home" className="inline-block">
             <Image
               src={logoSrc}
-              alt="FMP Flooring"
+              alt="FMP Flooring Logo"
               width={120}
               height={158}
               className="h-auto w-[100px] object-contain"

@@ -1,0 +1,177 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://fmpflooring.com/#business",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "logo": "https://fmpflooring.com/images/FMP-Flooring-fiNAL-lOGO-scaled.png",
+      "image": "https://fmpflooring.com/images/294-Wood-Flooring.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Concord"
+        },
+        {
+          "@type": "City",
+          "name": "Charlotte"
+        },
+        {
+          "@type": "City",
+          "name": "Kannapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Harrisburg"
+        },
+        {
+          "@type": "City",
+          "name": "Huntersville"
+        },
+        {
+          "@type": "City",
+          "name": "Mooresville"
+        },
+        {
+          "@type": "State",
+          "name": "North Carolina"
+        },
+        {
+          "@type": "State",
+          "name": "South Carolina"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/people/FMP-Flooring/100084480100386/",
+        "https://www.instagram.com/fmpflooring/",
+        "https://www.youtube.com/@furnishmyplace4954"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/#webpage",
+      "url": "https://fmpflooring.com/",
+      "name": "Flooring & Bathroom Remodeling in Concord, NC | FMP Flooring",
+      "description": "Explore hardwood, carpet, luxury vinyl plank, tile and commercial flooring solutions in Concord, NC. FMP Flooring also offers professional bathroom and shower remodeling services.",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "about": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/294-Wood-Flooring.webp"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/#faq",
+      "url": "https://fmpflooring.com/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you offer free flooring estimates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FMP Flooring provides free, no obligation estimates for flooring projects. Contact our team to discuss your space, flooring needs, and project requirements and receive a quote tailored to your project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What flooring is best for homes with pets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Luxury vinyl plank, ceramic flooring, and other durable flooring options can be excellent choices for homes with pets. Our team can help you choose flooring based on your lifestyle, maintenance needs, and preferred style."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What areas do you serve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FMP Flooring serves residential and commercial customers across North Carolina and South Carolina, including the greater Charlotte area. Contact us to confirm service availability for your location."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most durable flooring for high traffic areas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The best flooring for a high traffic area depends on the type of space and how it is used. Luxury vinyl plank, carpet tile, rubber, VCT, ceramic, and other commercial flooring options can provide excellent durability when properly selected and installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can new flooring be installed over existing floors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In some cases, new flooring can be installed over an existing floor. The existing surface must first be inspected to determine whether it is clean, level, stable, and suitable for the new flooring. Our team can recommend the proper preparation for your project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer waterproof flooring options?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We offer flooring options designed to provide excellent moisture resistance and performance. Luxury vinyl plank is one popular option for spaces where easy maintenance and moisture resistance are important."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see flooring samples before purchasing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Flooring samples can help you compare colors, textures, patterns, and finishes before making a decision. Contact FMP Flooring to discuss available flooring options and samples for your project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How soon can my flooring be installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Installation time depends on the flooring type, project size, preparation requirements, and product availability. After reviewing your project, our team can provide a clearer installation timeline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer commercial flooring services in Concord, NC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FMP Flooring provides commercial flooring services in Concord, NC for offices, retail spaces, schools, healthcare facilities, government buildings, and other commercial environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer residential flooring services in Concord, NC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We provide residential flooring services in Concord, NC for homeowners looking for quality flooring products and professional installation. Our team can help with flooring selection, preparation, installation, and finishing."
+          }
+        }
+      ]
+    }
+  ]
+}

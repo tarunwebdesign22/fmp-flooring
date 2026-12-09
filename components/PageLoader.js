@@ -17,7 +17,7 @@ export default function PageLoader({ label = "Loading", initial = false } = {}) 
         <div className="page-loader__logo-wrap">
           <Image
             src="/images/FMP-Flooring-fiNAL-lOGO-White-1-227x300.png"
-            alt="FMP Flooring"
+            alt="FMP Flooring Logo"
             width={227}
             height={300}
             className="page-loader__logo"

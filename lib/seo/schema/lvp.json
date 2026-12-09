@@ -1,0 +1,112 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://fmpflooring.com/#business",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/lvp#webpage",
+      "url": "https://fmpflooring.com/lvp",
+      "name": "Luxury Vinyl Plank Flooring in Concord, NC | FMP Flooring",
+      "description": "Discover luxury vinyl plank flooring from FMP Flooring. Explore waterproof, durable LVP flooring and professional vinyl plank flooring installation for homes and businesses.",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/lvp#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/lvp#service",
+      "name": "Luxury Vinyl Plank Flooring",
+      "serviceType": "Luxury Vinyl Plank Flooring Installation",
+      "provider": {
+        "@id": "https://fmpflooring.com/#business"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/lvp#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is luxury vinyl plank flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Luxury vinyl plank flooring is a durable flooring solution designed to replicate the appearance of natural hardwood while offering water resistance, easy maintenance, and excellent everyday performance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is luxury vinyl plank flooring waterproof?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many luxury vinyl plank flooring products are designed to provide waterproof performance. The exact level of water resistance depends on the specific product and installation system, so product specifications should always be reviewed before installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can vinyl plank flooring be installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vinyl plank flooring can be installed in many residential and commercial spaces, including living rooms, bedrooms, kitchens, bathrooms, basements, offices, retail spaces, and rental properties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is vinyl plank flooring installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vinyl plank flooring installation generally involves preparing the subfloor, measuring and planning the layout, installing the planks according to the manufacturer's requirements, and completing trim and finishing work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is luxury vinyl plank flooring easy to maintain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Luxury vinyl plank flooring generally requires regular sweeping or vacuuming and occasional damp mopping with an appropriate floor cleaner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is vinyl plank flooring good for homes with pets and children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Luxury vinyl plank flooring can be a practical choice for busy households because many products offer strong scratch resistance, easy maintenance, and water resistant or waterproof performance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can luxury vinyl plank flooring be used in commercial spaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Luxury vinyl plank flooring can be suitable for many commercial environments, including offices, retail spaces, rental properties, and other areas where durability and easy maintenance are important."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should I choose professional vinyl plank flooring installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Professional installation helps ensure proper subfloor preparation, accurate plank placement, appropriate finishing, and a clean final result. Proper installation can also help support the flooring manufacturer's requirements."
+          }
+        }
+      ]
+    }
+  ]
+}

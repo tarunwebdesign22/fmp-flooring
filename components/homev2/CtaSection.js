@@ -43,7 +43,7 @@ export default function CtaSection({ content }) {
         >
           <Image
             src={item.backgroundImage}
-            alt=""
+            alt={item.backgroundAlt || ""}
             fill
             quality={90}
             className="object-cover object-bottom"

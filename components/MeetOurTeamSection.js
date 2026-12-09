@@ -40,7 +40,7 @@ function TeamCard({ member }) {
       <div className="relative aspect-[4/3] bg-greylight">
         <Image
           src={member.image}
-          alt={member.name}
+          alt={member.alt || member.name}
           fill
           className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"

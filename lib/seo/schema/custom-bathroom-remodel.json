@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/custom-bathroom-remodel#webpage",
+      "url": "https://fmpflooring.com/custom-bathroom-remodel",
+      "name": "Custom Bathroom Remodel | North & South Carolina | FMP Flooring",
+      "description": "Professional custom bathroom remodel services across North Carolina and South Carolina. Shower tile, floor tile, waterproofing, and complete bathroom upgrades from FMP Flooring.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/custom-bathroom-remodel#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/custom-bathroom-remodel#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/bathroom-hero-banner-1.webp"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/custom-bathroom-remodel#service",
+      "name": "Custom Bathroom Remodeling",
+      "serviceType": [
+        "Custom Bathroom Remodeling",
+        "Bathroom Shower and Bathtub Design",
+        "Bathroom Tile Installation",
+        "Bathroom Flooring Installation",
+        "Bathroom Waterproofing",
+        "Bathroom Vanity Installation",
+        "Bathroom Fixtures and Finishes"
+      ],
+      "description": "FMP Flooring provides custom bathroom remodeling services, including shower and bathtub design, tile installation, bathroom flooring, waterproofing, vanity installation, fixtures and professional finishing.",
+      "provider": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "North Carolina"
+        },
+        {
+          "@type": "State",
+          "name": "South Carolina"
+        }
+      ],
+      "image": [
+        "https://fmpflooring.com/images/bathroom-hero-banner-1.webp",
+        "https://fmpflooring.com/images/intro-main-01-neo.webp",
+        "https://fmpflooring.com/images/designed-for-you-001.webp"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/custom-bathroom-remodel#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom Bathroom Remodel",
+          "item": "https://fmpflooring.com/custom-bathroom-remodel"
+        }
+      ]
+    }
+  ]
+}

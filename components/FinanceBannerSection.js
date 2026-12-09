@@ -11,7 +11,7 @@ export default function FinanceBannerSection({ content }) {
         <div className="relative isolate overflow-hidden rounded-xl px-5 pt-5 pb-5 sm:px-8 sm:pt-6 sm:pb-6 lg:px-10 lg:pt-7 lg:pb-7">
           <Image
             src={section.backgroundImage || "/images/finance-banner.webp"}
-            alt=""
+            alt={section.backgroundAlt || ""}
             fill
             className="object-cover object-center"
             sizes="(max-width: 1280px) 100vw, 1280px"

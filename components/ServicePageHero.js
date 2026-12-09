@@ -276,7 +276,7 @@ export default function ServicePageHero({ content }) {
       <section className="relative isolate overflow-hidden">
         <Image
           src={backgroundImage}
-          alt=""
+          alt={current.backgroundAlt || current.financing?.backgroundAlt || section.backgroundAlt || ""}
           fill
           priority
           className="object-cover object-center"

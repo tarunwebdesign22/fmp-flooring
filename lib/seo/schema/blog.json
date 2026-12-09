@@ -1,0 +1,59 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fmpflooring.com/images/FMP-Flooring-fiNAL-lOGO-scaled.png"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://fmpflooring.com/blog#webpage",
+      "url": "https://fmpflooring.com/blog",
+      "name": "Flooring Blog | Guides, Tips & Trends | FMP Flooring",
+      "description": "Explore flooring guides, LVP tips, design trends, and expert advice from FMP Flooring — helping you choose smarter for homes and commercial spaces.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/blog#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/blog#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://fmpflooring.com/blog"
+        }
+      ]
+    }
+  ]
+}

@@ -164,7 +164,7 @@ function VideoCard({ video, onPlay }) {
       {usePosterImage || failed ? (
         <Image
           src={posterSrc}
-          alt={video.title || "Video thumbnail"}
+          alt={video.posterAlt || video.title || "Video thumbnail"}
           fill
           className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

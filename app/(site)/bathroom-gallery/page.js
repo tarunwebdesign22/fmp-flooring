@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/bathroom-gallery.json";
 import Link from "next/link";
 import BathroomGallery from "@/components/BathroomGallery";
 import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
@@ -5,7 +8,7 @@ import { getBathroomPage } from "@/lib/strapi/bathroom-page";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const page = await getBathroomPage("bathroom-gallery");
   return {
     title: page.seoTitle || "Bathroom Gallery | FMP Flooring",
@@ -13,7 +16,7 @@ export async function generateMetadata() {
   };
 }
 
-export default async function BathroomGalleryPage() {
+async function BathroomGalleryPage() {
   const { content } = await getBathroomPage("bathroom-gallery");
   const hero = content?.hero || {};
   const quoteCtaContent = content?.quoteCta
@@ -77,5 +80,20 @@ export default async function BathroomGalleryPage() {
         <QuoteCtaSection content={quoteCtaContent} />
       </div>
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/bathroom-gallery");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/bathroom-gallery.json) */
+export default function BathroomGalleryPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <BathroomGalleryPage {...props} />
+    </>
   );
 }

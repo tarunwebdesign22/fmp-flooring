@@ -1,0 +1,160 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://fmpflooring.com/bathroom-gallery#webpage",
+      "url": "https://fmpflooring.com/bathroom-gallery",
+      "name": "Bathroom Gallery | FMP Flooring",
+      "description": "Browse FMP Flooring bathroom remodeling gallery featuring completed custom showers, bathroom flooring, tile installations, tub-to-shower conversions and complete bathroom renovations across the Carolinas.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/bathroom-gallery#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/bathroom-gallery#gallery"
+      }
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://fmpflooring.com/bathroom-gallery#gallery",
+      "name": "Bathroom Remodeling Project Gallery",
+      "description": "A collection of completed bathroom remodeling projects by FMP Flooring, showcasing bathroom flooring, custom showers, tile installations and renovated bathroom spaces.",
+      "author": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/5.jpg",
+          "caption": "Small bathroom remodel with modern toilet and wood-look flooring"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/8.jpg",
+          "caption": "Bathroom renovation with updated wood-look flooring"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/15.jpg",
+          "caption": "Bathroom remodel with wood-look flooring and modern vanity"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/42.jpg",
+          "caption": "Small bathroom renovation with updated flooring"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/06%20Jul%202023-4.jpg",
+          "caption": "Bathroom remodeling project with updated flooring"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/31%20Jul%202023-6.jpg",
+          "caption": "Completed bathroom renovation"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_03a9c09315924acfbf47e649bca1ead2mv2.jpg",
+          "caption": "Custom bathroom remodel with modern shower and bathtub"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_04dc0fc27a5b4681bc96070b0e60c102mv2.jpg",
+          "caption": "Bathroom renovation with glass shower enclosure and vanity"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_0c7639644a47449586459d2247dee44bmv2.jpg",
+          "caption": "Bathroom remodeling with stone-look shower wall tiles"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_1aafeb0b06d84944a6ae69ae37a7ef9dmv2.jpg",
+          "caption": "Custom bathroom shower installation"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_50d22b5790d14aadbca5aebacc9a9a3fmv2.jpg",
+          "caption": "Bathroom renovation with modern shower"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_98f629a631da4330962eb92bfcc9cfcemv2.jpg",
+          "caption": "Updated bathroom shower with modern wall finishes"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_bd7e2971fc30459d92a25d624480caeamv2.jpg",
+          "caption": "Bathroom remodel featuring modern shower wall tiles"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_c5ff7e461821446a8009f3480cdee8d0mv2.jpg",
+          "caption": "Luxury bathroom renovation with modern shower surround"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://fmpflooring.com/images/bathroom-gallery/df5cb4_d0c398467e9d4f32852ba0a542cdb78emv2.jpg",
+          "caption": "Completed bathroom remodeling project"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/bathroom-gallery#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom Bathroom Remodel",
+          "item": "https://fmpflooring.com/custom-bathroom-remodel"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bathroom Gallery",
+          "item": "https://fmpflooring.com/bathroom-gallery"
+        }
+      ]
+    }
+  ]
+}

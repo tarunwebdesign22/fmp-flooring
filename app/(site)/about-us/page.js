@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/about-us.json";
 import Image from "next/image";
 import Link from "next/link";
 import BrandsSection from "@/components/BrandsSection";
@@ -14,12 +17,12 @@ function StarIcon() {
 
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getAboutContent();
   return metadata;
 }
 
-export default async function AboutUsPage() {
+async function AboutUsPage() {
   const {
     heroContent,
     introContent,
@@ -165,5 +168,20 @@ export default async function AboutUsPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/about-us");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/about-us.json) */
+export default function AboutUsPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <AboutUsPage {...props} />
+    </>
   );
 }

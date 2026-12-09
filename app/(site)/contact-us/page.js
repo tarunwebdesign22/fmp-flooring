@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/contact-us.json";
 import Link from "next/link";
 import ContactUsForm from "@/components/ContactUsForm";
 import {
@@ -7,7 +10,7 @@ import {
 } from "@/data/contact-page-fallback";
 import { getContactPage } from "@/lib/strapi/contact";
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const cms = await getContactPage();
   return {
     title: cms?.seoTitle || "Contact us | FMP Flooring",
@@ -43,7 +46,7 @@ function MailIcon() {
   );
 }
 
-export default async function ContactUsPage() {
+async function ContactUsPage() {
   const cms = await getContactPage();
   const hero = { ...contactHeroFallback, ...(cms?.hero || {}) };
   const details = { ...contactDetailsFallback, ...(cms?.details || {}) };
@@ -132,5 +135,20 @@ export default async function ContactUsPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/contact-us");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/contact-us.json) */
+export default function ContactUsPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <ContactUsPage {...props} />
+    </>
   );
 }

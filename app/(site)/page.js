@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/home.json";
 import dynamic from "next/dynamic";
 import FederalMarquee from "@/components/homev2/FederalMarquee";
 import HeroSectionCopy from "@/components/homev2/HeroSectionCopy";
@@ -34,12 +37,12 @@ const CtaSection = dynamic(() => import("@/components/homev2/CtaSection"));
 
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getHomeContent();
   return metadata;
 }
 
-export default async function Home() {
+async function Home() {
   const { heroContent, ctaContent, servicesContent, whyFmpContent, howWeManageProjectsContent, founderContent, teamContent, processContent, brandsContent, flooringWindowContent, categoryCardsContent, featuredProjectsContent, federalContent, videosContent, faqContent, testimonialsContent, googleReviewsContent, facebookFeedContent, latestProjectsContent, beforeAfterContent, whyBuyDirectContent, educationalResourcesContent, offersContent, workShowcaseContent } = await getHomeContent();
   return (
     <main className="flex flex-1 flex-col">
@@ -77,5 +80,20 @@ export default async function Home() {
       <CtaSection content={ctaContent} />
       
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/home.json) */
+export default function HomeWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <Home {...props} />
+    </>
   );
 }

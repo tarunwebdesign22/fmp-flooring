@@ -53,7 +53,7 @@ function BrandLogo({ brand }) {
     <div className="flex h-28 items-center justify-center rounded-xl bg-white px-3 py-4 shadow-sm sm:h-32 sm:px-5 sm:py-5 lg:h-36 lg:px-6 lg:py-6">
       <Image
         src={brand.logo}
-        alt={brand.name}
+        alt={brand.alt || brand.name}
         width={220}
         height={220}
         className="h-16 w-auto max-w-[130px] object-contain sm:h-20 sm:max-w-[160px] lg:h-24 lg:max-w-[180px]"

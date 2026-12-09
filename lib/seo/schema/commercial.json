@@ -1,0 +1,354 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fmpflooring.com/#website",
+      "url": "https://fmpflooring.com/",
+      "name": "FMP Flooring",
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fmpflooring.com/#organization",
+      "name": "FMP Flooring",
+      "url": "https://fmpflooring.com/",
+      "telephone": "+1-980-252-1648",
+      "email": "flooring@furnishmyplace.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4013 Dearborn Pl",
+        "addressLocality": "Concord",
+        "addressRegion": "NC",
+        "postalCode": "28027",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://fmpflooring.com/commercial#webpage",
+      "url": "https://fmpflooring.com/commercial",
+      "name": "Commercial Projects | FMP Flooring",
+      "description": "Explore FMP Flooring commercial projects across schools, hospitals, courthouses, military bases, and businesses throughout North and South Carolina.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://fmpflooring.com/#website"
+      },
+      "publisher": {
+        "@id": "https://fmpflooring.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/commercial#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/commercial#projects"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://fmpflooring.com/commercial#projects",
+      "name": "Commercial Flooring Projects",
+      "description": "A collection of commercial flooring projects completed by FMP Flooring.",
+      "numberOfItems": 46,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cumberland County",
+          "image": "https://fmpflooring.com/images/commercial-projects/cumberland-county.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Probation Office (Jacksonville)",
+          "image": "https://fmpflooring.com/images/commercial-projects/probation-office-jacksonville.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Holling Cancer Center Hospital",
+          "image": "https://fmpflooring.com/images/commercial-projects/holling-cancer-center-hospital.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Stanley Community College",
+          "image": "https://fmpflooring.com/images/commercial-projects/stanley-community-college.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Hendersonville City Operation and City Hall",
+          "image": "https://fmpflooring.com/images/commercial-projects/hendersonville-city-operation-and-city-hall.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "United Housing Apartments",
+          "image": "https://fmpflooring.com/images/commercial-projects/united-housing-apartments.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "West Annex Floor Covering",
+          "image": "https://fmpflooring.com/images/commercial-projects/west-annex-floor-covering.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Johnsonville Elementary School",
+          "image": "https://fmpflooring.com/images/commercial-projects/johnsonville-elementary-school.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Orange County",
+          "image": "https://fmpflooring.com/images/commercial-projects/orange-county.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "UNC Kingshall",
+          "image": "https://fmpflooring.com/images/commercial-projects/unc-kingshall.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Salons By JC",
+          "image": "https://fmpflooring.com/images/commercial-projects/salons-by-jc.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Ridgewood Elementary",
+          "image": "https://fmpflooring.com/images/commercial-projects/ridgewood-elementary.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Hook County Courthouse",
+          "image": "https://fmpflooring.com/images/commercial-projects/hook-county-courthouse.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Greensboro Courthouse",
+          "image": "https://fmpflooring.com/images/commercial-projects/greensboro-courthouse.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Fletc Military Base",
+          "image": "https://fmpflooring.com/images/commercial-projects/fletc-military-base.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Farmville Middle School",
+          "image": "https://fmpflooring.com/images/commercial-projects/farmville-middle-school.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Craven County Social Service",
+          "image": "https://fmpflooring.com/images/commercial-projects/craven-county-social-service.gif"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Center Of Domestic Peace",
+          "image": "https://fmpflooring.com/images/commercial-projects/center-of-domestic-peace.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Belvoir Elementary School",
+          "image": "https://fmpflooring.com/images/commercial-projects/belvoir-elementary-school.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Ayden Elementary School",
+          "image": "https://fmpflooring.com/images/commercial-projects/ayden-elementary-school.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Ashville High School",
+          "image": "https://fmpflooring.com/images/commercial-projects/ashville-high-school.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "UNC-W Alderman & King Hall Renovations",
+          "image": "https://fmpflooring.com/images/commercial-projects/unc-w-alderman-and-king-hall-renovations.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Daisy Elementary School (DES) Auditorium",
+          "image": "https://fmpflooring.com/images/commercial-projects/daisy-elementary-school-des-auditorium.webp"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Rowan County Library",
+          "image": "https://fmpflooring.com/images/commercial-projects/rowan-county-library.jpeg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Lees Chapel Treatment Center Upfit",
+          "image": "https://fmpflooring.com/images/commercial-projects/lees-chapel-treatment-center-upfit.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Skyline Center",
+          "image": "https://fmpflooring.com/images/commercial-projects/skyline-center.jpeg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "ECU Health - Kenansville Women's Clinic",
+          "image": "https://fmpflooring.com/images/commercial-projects/ecu-health-kenansville-women-s-clinic.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "UNCC Hawthorn Hall Renovation",
+          "image": "https://fmpflooring.com/images/commercial-projects/uncc-hawthorn-hall-renovation.webp"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "Flatwoods Middle School",
+          "image": "https://fmpflooring.com/images/commercial-projects/flatwoods-middle-school.jpg"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "NFCU George",
+          "image": "https://fmpflooring.com/images/commercial-projects/nfcu-george.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "Charleston Military Base",
+          "image": "https://fmpflooring.com/images/commercial-projects/charleston-military-base.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "Cooper Academy Additions and Renovations",
+          "image": "https://fmpflooring.com/images/commercial-projects/cooper-academy-additions-and-renovations.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "Philadelphia Elementary School Addition",
+          "image": "https://fmpflooring.com/images/commercial-projects/philadelphia-elementary-school-addition.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "Family Dollar Statesville NC",
+          "image": "https://fmpflooring.com/images/commercial-projects/family-dollar-statesville-nc.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "First Baptist Church",
+          "image": "https://fmpflooring.com/images/commercial-projects/first-baptist-church.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "name": "Fort Mill Elementary School",
+          "image": "https://fmpflooring.com/images/commercial-projects/fort-mill-elementary-school.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "name": "Meridian Effingham Retirement Home",
+          "image": "https://fmpflooring.com/images/commercial-projects/meridian-effingham-retirement-home.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "name": "John Smith UNCC Charlotte",
+          "image": "https://fmpflooring.com/images/commercial-projects/john-smith-uncc-charlotte.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "name": "Meridian At Boca De Raton",
+          "image": "https://fmpflooring.com/images/commercial-projects/meridian-at-boca-de-raton.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "name": "Toys r us in Pineville",
+          "image": "https://fmpflooring.com/images/commercial-projects/toys-r-us-in-pineville.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 41,
+          "name": "Motion Recruitment Greenville",
+          "image": "https://fmpflooring.com/images/commercial-projects/motion-recruitment-greenville.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 42,
+          "name": "Pitt County Schools",
+          "image": "https://fmpflooring.com/images/commercial-projects/pitt-county-schools.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 43,
+          "name": "University of Tennessee",
+          "image": "https://fmpflooring.com/images/commercial-projects/university-of-tennessee.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 44,
+          "name": "YMCA Virginia",
+          "image": "https://fmpflooring.com/images/commercial-projects/ymca-virginia.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 45,
+          "name": "YMCA Boone, North Carolina",
+          "image": "https://fmpflooring.com/images/commercial-projects/ymca-boone-north-carolina.png"
+        },
+        {
+          "@type": "ListItem",
+          "position": 46,
+          "name": "YMCA Gastonia",
+          "image": "https://fmpflooring.com/images/commercial-projects/ymca-gastonia.png"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/commercial#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commercial Projects",
+          "item": "https://fmpflooring.com/commercial"
+        }
+      ]
+    }
+  ]
+}

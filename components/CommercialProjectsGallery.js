@@ -55,7 +55,7 @@ export default function CommercialProjectsGallery({
                 <div className="relative aspect-[16/11] overflow-hidden bg-[#eef1f4]">
                   <Image
                     src={encodeURI(project.image)}
-                    alt={project.title}
+                    alt={project.imageAlt || project.title}
                     fill
                     unoptimized={isGif}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"

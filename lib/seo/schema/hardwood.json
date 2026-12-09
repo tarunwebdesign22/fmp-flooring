@@ -1,0 +1,143 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/hardwood#webpage",
+      "url": "https://fmpflooring.com/hardwood",
+      "name": "Hardwood Flooring & Installation in Concord, NC | FMP Flooring",
+      "description": "Explore quality hardwood flooring for homes and commercial spaces. Choose from solid and engineered hardwood with professional flooring installation from FMP Flooring.",
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/hardwood#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/hardwood#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/hardwood#service",
+      "name": "Hardwood Flooring Installation",
+      "serviceType": "Hardwood Flooring Supply and Installation",
+      "description": "Professional hardwood flooring solutions for residential and commercial spaces, including solid hardwood and engineered hardwood flooring. FMP Flooring provides flooring installation services in Concord, NC and surrounding areas.",
+      "provider": {
+        "@type": "Organization",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/hardwood#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hardwood Flooring",
+          "item": "https://fmpflooring.com/hardwood"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/hardwood#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between solid and engineered hardwood flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solid hardwood flooring is made from a single piece of natural wood, while engineered hardwood flooring consists of a real wood surface attached to a layered core. Both provide the appearance of natural wood, but their construction and suitable applications can differ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is hardwood flooring a good choice for homes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Hardwood flooring is a popular choice for homes because it provides natural beauty, a wide range of design options, and long lasting performance when properly installed and maintained."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between hardwood flooring and wood flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wood flooring is a broad term that can include several types of flooring made with wood, including solid hardwood and engineered hardwood. Hardwood flooring generally refers to flooring made from natural wood designed for use as a finished floor surface."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does hardwood flooring last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lifespan of hardwood flooring depends on the wood species, product quality, installation, traffic, maintenance, and environmental conditions. Properly maintained hardwood flooring can provide many years of service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can hardwood floors be refinished?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many solid hardwood floors can be sanded and refinished multiple times, depending on their thickness and condition. Some engineered hardwood products can also be refinished, depending on the thickness of the real wood wear layer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is engineered hardwood flooring durable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Quality engineered hardwood flooring can provide durable performance for residential and commercial applications. Its layered construction also provides dimensional stability compared with solid wood in certain environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is hardwood flooring good for kitchens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hardwood flooring can be used in kitchens, but the area should be managed carefully because spills and moisture can affect wood flooring. Promptly cleaning spills and following the flooring manufacturer's care recommendations are important."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you clean hardwood flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regular sweeping or vacuuming can remove dirt and debris. For deeper cleaning, use a hardwood flooring cleaner appropriate for the specific finish and avoid excessive water or standing moisture."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does hardwood floor installation cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hardwood flooring installation costs vary depending on the flooring material, project size, subfloor condition, layout, removal requirements, and installation method. FMP Flooring can provide a project specific estimate after evaluating your space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can FMP Flooring install hardwood flooring in Concord, NC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FMP Flooring provides professional hardwood flooring installation for eligible residential and commercial projects. Contact our team to discuss your location, project requirements, flooring preferences, and installation needs."
+          }
+        }
+      ]
+    }
+  ]
+}

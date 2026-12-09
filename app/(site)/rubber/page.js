@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/rubber.json";
 import CommercialProjectsSection from "@/components/CommercialProjectsSection";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
@@ -34,12 +37,12 @@ import { getServiceContent } from "@/lib/cms/pages";
 
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getServiceContent("rubber");
   return metadata;
 }
 
-export default async function RubberPage() {
+async function RubberPage() {
   const { heroContent, introContent, simpleProcessContent, financeBannerContent, benefitsContent, highlightsContent, tipsContent, applicationsContent, compareContent, installContent, testimonialsContent, faqContent, offersContent, commercialProjectsContent, ctaContent } = await getServiceContent("rubber");
   return (
     <main className="flex flex-1 flex-col">
@@ -62,5 +65,20 @@ export default async function RubberPage() {
       <FederalMarquee />
       <CtaSection content={ctaContent} />
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/rubber");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/rubber.json) */
+export default function RubberPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <RubberPage {...props} />
+    </>
   );
 }

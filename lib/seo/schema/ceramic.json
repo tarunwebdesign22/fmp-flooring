@@ -1,0 +1,111 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/ceramic#webpage",
+      "url": "https://fmpflooring.com/ceramic",
+      "name": "Ceramic Tile Flooring in Concord, NC | FMP Flooring",
+      "description": "Premium ceramic tile, porcelain tile, and specialty tile flooring from FMP Flooring. Durable, moisture-resistant tile installation for kitchens, bathrooms, homes, and commercial spaces.",
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/ceramic#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/ceramic#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/ceramic#service",
+      "name": "Ceramic Tile Flooring Installation",
+      "serviceType": "Ceramic Tile and Porcelain Tile Flooring Installation",
+      "description": "Professional ceramic tile, porcelain tile, and specialty tile flooring solutions for residential and commercial spaces, including kitchens, bathrooms, homes, and businesses.",
+      "provider": {
+        "@type": "Organization",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/ceramic#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ceramic Tile Flooring",
+          "item": "https://fmpflooring.com/ceramic"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/ceramic#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between ceramic and porcelain tile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ceramic and porcelain tiles are both made from clay based materials, but porcelain is denser and has a lower water absorption rate. Porcelain tile is often preferred for high traffic and moisture prone areas, while ceramic tiles offer a wide range of styles for residential and commercial flooring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are ceramic floor tiles easy to clean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ceramic floor tiles are generally easy to clean and maintain. Regular sweeping or vacuuming followed by occasional mopping with a tile safe cleaner can help keep the surface looking its best."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ceramic tile flooring good for bathrooms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ceramic tile flooring is a popular choice for bathrooms because it is durable, easy to clean, and resistant to moisture when properly installed and maintained."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do ceramic floor tiles last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Properly installed and maintained ceramic floor tiles can provide many years of service. Their lifespan depends on factors such as tile quality, installation, traffic levels, maintenance, and the environment where they are installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ceramic tile flooring good for kitchens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ceramic tile flooring is well suited for kitchens because it is durable, easy to clean, and available in a wide range of styles, colors, and finishes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ceramic tile and porcelain tile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porcelain is a type of ceramic tile made from more refined materials and fired at higher temperatures. It is generally denser and less porous than standard ceramic tile, making it a strong choice for areas exposed to moisture or heavy traffic."
+          }
+        }
+      ]
+    }
+  ]
+}

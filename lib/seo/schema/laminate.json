@@ -1,0 +1,154 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/laminate#webpage",
+      "url": "https://fmpflooring.com/laminate",
+      "name": "Laminate Flooring & Installation in Concord, NC | FMP Flooring",
+      "description": "Shop quality laminate flooring for residential and commercial spaces. Explore wood look and waterproof laminate flooring with professional installation from FMP Flooring.",
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/laminate#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/laminate#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/laminate#service",
+      "name": "Laminate Flooring Installation",
+      "serviceType": "Laminate Flooring Supply and Installation",
+      "description": "Residential and commercial laminate flooring solutions, including wood look laminate flooring and professional laminate flooring installation.",
+      "provider": {
+        "@type": "LocalBusiness",
+        "@id": "https://fmpflooring.com/#localbusiness",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/",
+        "telephone": "+1-980-252-1648",
+        "email": "flooring@furnishmyplace.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4013 Dearborn Pl",
+          "addressLocality": "Concord",
+          "addressRegion": "NC",
+          "postalCode": "28027",
+          "addressCountry": "US"
+        }
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/laminate#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Laminate Flooring",
+          "item": "https://fmpflooring.com/laminate"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/laminate#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is laminate flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laminate flooring is a multi layer flooring product designed with a decorative surface, protective wear layer, and core material. It is available in a wide range of wood look, stone look, colors, textures, and patterns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is laminate flooring waterproof?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some laminate flooring products are designed with waterproof or enhanced moisture resistant features, while others are not. Always check the specific product's water resistance rating and installation requirements before choosing laminate flooring for moisture prone areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is laminate flooring good for pets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laminate flooring can be a practical option for homes with pets because many products are designed to handle everyday wear. Choosing a product with an appropriate wear layer and following recommended maintenance practices can help protect the floor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does laminate flooring last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lifespan of laminate flooring depends on product quality, wear layer, installation, traffic, maintenance, and environmental conditions. Choosing the right product for the expected level of use can help support long term performance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is laminate flooring cheaper than hardwood?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laminate flooring is generally available at a lower price point than many hardwood flooring products. However, total project cost depends on the flooring product, installation, subfloor preparation, removal, and other project requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does laminate flooring installation cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laminate flooring installation cost varies based on project size, flooring selection, subfloor preparation, existing flooring removal, layout, and finishing requirements. FMP Flooring can provide a project specific estimate after reviewing your space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is laminate flooring easy to maintain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Regular sweeping or vacuuming can remove dirt and debris, while occasional cleaning with a laminate safe product can help maintain the flooring. Avoid excessive water and follow the manufacturer's care instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can laminate flooring be installed in a kitchen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laminate flooring can be suitable for some kitchens, particularly products designed with enhanced moisture resistance. Spills should be cleaned promptly, and the product's installation and moisture specifications should be followed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is wood look laminate flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wood look laminate flooring is designed to replicate the appearance of natural wood through printed decorative layers, realistic grain patterns, textures, colors, and plank designs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find laminate flooring installers in Concord, NC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FMP Flooring provides laminate flooring installation in Concord, NC for eligible residential and commercial projects."
+          }
+        }
+      ]
+    }
+  ]
+}

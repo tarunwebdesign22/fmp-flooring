@@ -59,7 +59,7 @@ export function ServiceTipsSection({ content }) {
         <>
           <Image
             src={section.backgroundImage}
-            alt=""
+            alt={section.backgroundAlt || ""}
             fill
             className="object-cover object-center"
             sizes="100vw"

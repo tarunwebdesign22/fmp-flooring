@@ -1,0 +1,153 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/carpet-tile#webpage",
+      "url": "https://fmpflooring.com/carpet-tile",
+      "name": "Carpet Tile Flooring in Concord, NC | FMP Flooring",
+      "description": "Explore durable carpet tile flooring for offices, retail spaces, schools, and homes. FMP Flooring provides professional carpet tile selection and installation.",
+      "inLanguage": "en-US",
+      "about": {
+        "@id": "https://fmpflooring.com/carpet-tile#service"
+      },
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/carpet-tile#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/carpet-tile#service",
+      "name": "Carpet Tile Flooring and Installation",
+      "serviceType": "Carpet Tile Flooring Installation",
+      "description": "Professional carpet tile flooring selection and installation for residential and commercial spaces, including offices, retail stores, schools, healthcare facilities, and other high traffic environments.",
+      "provider": {
+        "@type": "Organization",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Concord"
+        },
+        {
+          "@type": "City",
+          "name": "Charlotte"
+        },
+        {
+          "@type": "State",
+          "name": "North Carolina"
+        },
+        {
+          "@type": "State",
+          "name": "South Carolina"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/carpet-tile#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Carpet Tile Flooring",
+          "item": "https://fmpflooring.com/carpet-tile"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/carpet-tile#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are carpet tiles made of?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tiles can be made from several types of carpet fibers, including nylon, polypropylene, polyester, and recycled materials. The specific fiber affects characteristics such as durability, appearance, stain resistance, and maintenance requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are carpet tiles waterproof?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tiles are generally not completely waterproof. Their moisture resistance depends on the carpet fiber, backing, installation system, and specific product. For areas exposed to moisture, the flooring should be selected according to the manufacturer's performance specifications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does carpet tile flooring cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cost of carpet tile flooring depends on the product, quality, materials, installation requirements, subfloor condition, project size, and preparation work. The best way to determine your project cost is to request a flooring measurement and estimate based on your specific space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are carpet tiles good for offices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Carpet tiles can be a practical choice for offices because they offer design flexibility, easy maintenance, and convenient individual tile replacement. They are available in options designed for different levels of commercial foot traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is carpet tile flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tile flooring is a modular flooring system made from individual carpet tiles that are installed together to cover a floor. Unlike traditional broadloom carpet, damaged or heavily worn sections can often be replaced individually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the benefits of carpet tile flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tile flooring offers design flexibility, convenient installation, easy maintenance, and individual tile replacement. It can be a useful flooring option for offices, retail spaces, schools, healthcare facilities, apartments, and other areas with regular foot traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are carpet floor tiles commonly used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet floor tiles are commonly used in offices, corporate spaces, coworking areas, retail stores, schools, conference rooms, healthcare offices, home offices, basements, and other residential or commercial spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can individual carpet tiles be replaced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. One of the main advantages of modular carpet tiles is that an individual damaged or heavily stained tile can often be removed and replaced without replacing the entire floor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are carpet tiles good for high traffic areas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tiles can be suitable for high traffic areas when the product is selected according to the expected level of use. Commercial grade options are available for spaces such as offices, hallways, retail environments, schools, and other busy areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between carpet tiles and broadloom carpet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carpet tiles are individual modular pieces that can be installed in different patterns and replaced individually when necessary. Broadloom carpet is supplied in larger continuous rolls and is typically installed wall to wall. The better option depends on the space, design requirements, traffic, maintenance needs, and replacement preferences."
+          }
+        }
+      ]
+    }
+  ]
+}

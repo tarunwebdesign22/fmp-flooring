@@ -1,0 +1,135 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fmpflooring.com/rubber#webpage",
+      "url": "https://fmpflooring.com/rubber",
+      "name": "Rubber Flooring in Concord, NC for Gyms & Commercial Spaces | FMP Flooring",
+      "description": "Explore durable rubber flooring for gyms, exercise rooms, schools, and commercial spaces. FMP Flooring offers quality rubber flooring and professional installation.",
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@id": "https://fmpflooring.com/rubber#service"
+      },
+      "breadcrumb": {
+        "@id": "https://fmpflooring.com/rubber#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fmpflooring.com/rubber#service",
+      "name": "Rubber Flooring Installation",
+      "serviceType": "Rubber Flooring Supply and Installation",
+      "description": "Professional rubber flooring solutions for gyms, exercise rooms, schools, fitness centers, and commercial spaces. Durable flooring options designed to provide traction, impact resistance, comfort, and long-lasting performance.",
+      "provider": {
+        "@type": "Organization",
+        "name": "FMP Flooring",
+        "url": "https://fmpflooring.com/"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Concord",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "North Carolina"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fmpflooring.com/rubber#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fmpflooring.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rubber Flooring",
+          "item": "https://fmpflooring.com/rubber"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fmpflooring.com/rubber#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is rubber flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rubber flooring is a resilient flooring material made from natural or synthetic rubber. It is designed to provide durability, traction, impact resistance, and comfort for a wide range of residential and commercial applications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rubber flooring good for gyms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Rubber flooring is an excellent option for gyms and fitness facilities. It provides durability, impact resistance, traction, and cushioning underfoot, making it suitable for workout areas, weight rooms, and training spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rubber flooring good for exercise rooms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Rubber exercise room flooring provides a comfortable and durable surface for workout spaces. It can help absorb impact and provide good traction during exercise and training activities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can rubber flooring be used outdoors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some rubber flooring products are designed for outdoor applications, while others are intended for indoor use. The appropriate product should be selected based on exposure to weather, moisture, sunlight, temperature, and the intended application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you clean rubber flooring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regular sweeping or vacuuming followed by damp mopping can help keep rubber flooring clean. Use a suitable pH neutral cleaner and avoid harsh chemicals unless the flooring manufacturer specifically recommends them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does rubber flooring last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lifespan of rubber flooring depends on the product, installation, traffic, maintenance, and environment. High quality rubber flooring can provide long lasting performance when properly installed and maintained."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between rolled rubber flooring and rubber floor mats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rolled rubber flooring is supplied in larger rolls and is generally suited to covering larger areas such as gyms, fitness centers, and exercise rooms. Rubber floor mats are better suited to smaller areas, equipment zones, entrances, and targeted protection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rubber flooring suitable for commercial spaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Commercial rubber flooring is designed for demanding environments where durability, traction, impact resistance, and easy maintenance are important. It can be used in gyms, schools, healthcare facilities, retail spaces, and other commercial environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rubber flooring require professional installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Professional installation can help ensure accurate measurements, proper preparation, precise cuts, and a clean finished result. FMP Flooring provides professional rubber flooring installation for residential and commercial projects."
+          }
+        }
+      ]
+    }
+  ]
+}

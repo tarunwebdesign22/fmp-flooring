@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/commercial.json";
 import Link from "next/link";
 import CommercialProjectsGallery from "@/components/CommercialProjectsGallery";
 import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
@@ -5,12 +8,12 @@ import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
 import { getListingContent, getProjectCards } from "@/lib/cms/pages";
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getListingContent("commercial");
   return metadata;
 }
 
-export default async function CommercialProjectsPage() {
+async function CommercialProjectsPage() {
   const [{ heroContent, galleryIntroContent, quoteCtaContent }, projects] = await Promise.all([
     getListingContent("commercial"),
     getProjectCards("commercial"),
@@ -51,5 +54,20 @@ export default async function CommercialProjectsPage() {
         <QuoteCtaSection content={quoteCtaContent} />
       </div>
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/commercial");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/commercial.json) */
+export default function CommercialProjectsPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <CommercialProjectsPage {...props} />
+    </>
   );
 }

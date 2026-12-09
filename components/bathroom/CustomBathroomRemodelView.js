@@ -124,7 +124,7 @@ export default function CustomBathroomRemodelView({ content = {} }) {
       <section className="relative isolate min-h-[min(72vh,640px)] overflow-hidden bg-[#1c2430] text-white">
         <Image
           src={hero.image || FB.hero.image}
-          alt=""
+          alt={hero.imageAlt || ""}
           fill
           className="object-cover object-center"
           priority

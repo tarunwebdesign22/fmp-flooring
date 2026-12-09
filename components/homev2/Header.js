@@ -161,7 +161,7 @@ export default function Header({
             <Link href="/" className="shrink-0" aria-label="FMP Flooring home">
               <Image
                 src={logoSrc}
-                alt="FMP Flooring"
+                alt="FMP Flooring Logo"
                 width={180}
                 height={200}
                 priority

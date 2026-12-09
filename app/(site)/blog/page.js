@@ -1,3 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import pageSchema from "@/lib/seo/schema/blog.json";
 import Link from "next/link";
 import BlogListing from "@/components/BlogListing";
 import CtaSection from "@/components/CtaSection";
@@ -8,7 +11,7 @@ import { getBlogPageSettings, mergeBlogPage } from "@/lib/strapi/blog-page";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const cms = await getBlogPageSettings();
   const page = mergeBlogPage(cms);
   return {
@@ -42,7 +45,7 @@ const ctaContent = [
   },
 ];
 
-export default async function BlogPage() {
+async function BlogPage() {
   const [blogPosts, cms] = await Promise.all([getPublishedBlogPosts(), getBlogPageSettings()]);
   const page = mergeBlogPage(cms);
   const blogCategories = [
@@ -108,5 +111,20 @@ export default async function BlogPage() {
       <MailingListSection content={mailingListContent} />
       <CtaSection content={ctaContent} />
     </main>
+  );
+}
+
+/* FS-13: self-referencing canonical (SITE_URL) */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), "/blog");
+}
+
+/* FS-13: JSON-LD from the SEO doc (lib/seo/schema/blog.json) */
+export default function BlogPageWithSchema(props) {
+  return (
+    <>
+      <JsonLd data={pageSchema} />
+      <BlogPage {...props} />
+    </>
   );
 }
