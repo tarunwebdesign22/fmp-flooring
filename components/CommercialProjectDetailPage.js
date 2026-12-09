@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ImageGallerySection from "@/components/ImageGallerySection";
+import { residentialProjectAlt } from "@/lib/seo/residential-alt";
 import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
 
 export default function CommercialProjectDetailPage({ project }) {
@@ -13,7 +14,10 @@ export default function CommercialProjectDetailPage({ project }) {
 
   const galleryImages = (project.images || []).map((src, index) => ({
     src,
-    alt: `${project.title} ${projectKind} flooring project photo ${index + 1}`,
+    alt:
+      projectKind === "residential"
+        ? residentialProjectAlt(project, `${project.title} ${projectKind} flooring project photo ${index + 1}`)
+        : `${project.title} ${projectKind} flooring project photo ${index + 1}`,
   }));
 
   const galleryContent = galleryImages.length
@@ -137,7 +141,11 @@ export default function CommercialProjectDetailPage({ project }) {
               <div className="relative aspect-[4/5] sm:aspect-[5/6]">
                 <Image
                   src={featuredImage}
-                  alt={`${project.title} ${projectKind} flooring project`}
+                  alt={
+                  projectKind === "residential"
+                    ? residentialProjectAlt(project, `${project.title} ${projectKind} flooring project`)
+                    : `${project.title} ${projectKind} flooring project`
+                }
                   fill
                   priority
                   className="object-cover"

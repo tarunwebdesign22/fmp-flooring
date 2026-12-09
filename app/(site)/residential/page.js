@@ -1,16 +1,19 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { withCanonical } from "@/lib/site";
+import { residentialSchema, RESIDENTIAL_PATH } from "@/lib/seo/residential";
 import ResidentialProjectsGallery from "@/components/ResidentialProjectsGallery";
 import QuoteCtaSection from "@/components/homev2/QuoteCtaSection";
 
 import { getListingContent, getProjectCards } from "@/lib/cms/pages";
 export const revalidate = 300;
 
-export async function generateMetadata() {
+async function baseGenerateMetadata() {
   const { metadata } = await getListingContent("residential");
   return metadata;
 }
 
-export default async function ResidentialProjectsPage() {
+async function ResidentialProjectsPage() {
   const [{ heroContent, galleryIntroContent, quoteCtaContent }, projects] = await Promise.all([
     getListingContent("residential"),
     getProjectCards("residential"),
@@ -51,5 +54,23 @@ export default async function ResidentialProjectsPage() {
         <QuoteCtaSection content={quoteCtaContent} />
       </div>
     </main>
+  );
+}
+
+/* FS-15: self-referencing canonical (SITE_URL, no trailing slash). Pagination is client-side, so every view keeps /residential. */
+export async function generateMetadata(props) {
+  return withCanonical(await baseGenerateMetadata(props), RESIDENTIAL_PATH);
+}
+
+/* FS-15: CollectionPage + ItemList (all listed projects) and BreadcrumbList, generated from the project data */
+export default async function ResidentialProjectsPageWithSchema(props) {
+  const projects = await getProjectCards("residential");
+  const { collection, breadcrumb } = residentialSchema(projects);
+  return (
+    <>
+      <JsonLd data={collection} />
+      <JsonLd data={breadcrumb} />
+      <ResidentialProjectsPage {...props} />
+    </>
   );
 }

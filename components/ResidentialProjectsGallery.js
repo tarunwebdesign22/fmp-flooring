@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { residentialProjects } from "@/data/residential-projects";
+import { residentialProjectAlt } from "@/lib/seo/residential-alt";
 
 const PAGE_SIZE = 12;
 
@@ -81,7 +82,7 @@ export default function ResidentialProjectsGallery({
                 <div className="relative aspect-[16/11] overflow-hidden bg-[#eef1f4]">
                   <Image
                     src={encodeURI(project.image)}
-                    alt={project.title}
+                    alt={residentialProjectAlt(project, project.title)}
                     fill
                     unoptimized={isGif}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
