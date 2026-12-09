@@ -1,4 +1,5 @@
 const nextConfig = {
+  htmlLimitedBots: /Googlebot|Google-InspectionTool|bingbot/i,
   images: {
     remotePatterns: [
       {
