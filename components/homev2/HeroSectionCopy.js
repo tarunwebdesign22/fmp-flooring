@@ -142,7 +142,7 @@ function HeroStatsStrip({ items }) {
   const highlights = items.filter((item) => item.variant === "highlight");
 
   return (
-    <div className="relative z-20 mt-4 mb-4 px-4 sm:-mt-16 sm:-mb-16 sm:px-6 lg:px-10">
+    <div className="relative z-20 mt-2 mb-4 px-4 sm:mt-4 sm:px-6 lg:-mt-16 lg:-mb-16 lg:px-10">
       <div
         ref={stripRef}
         className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_rgba(34,30,83,0.18)]"
@@ -194,15 +194,31 @@ function HighlightedCopy({ segments, variant }) {
   if (!segments?.length) return null;
 
   const isHeroLead = variant === "heroLead";
+  const isLightLead = variant === "lightLead";
+  const isAutoLead = variant === "autoLead";
 
-  if (isHeroLead) {
+  if (isHeroLead || isLightLead || isAutoLead) {
     return (
-      <p className="mt-3 max-w-2xl text-lg font-semibold leading-snug tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_20px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-xl lg:text-2xl lg:leading-snug">
+      <p
+        className={`mt-3 max-w-2xl text-lg font-semibold leading-snug tracking-tight sm:mt-4 sm:text-xl lg:text-2xl lg:leading-snug ${
+          isAutoLead
+            ? "text-blue/85 lg:text-white lg:[text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_20px_rgba(0,0,0,0.35)]"
+            : isLightLead
+              ? "text-blue/85"
+              : "text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_20px_rgba(0,0,0,0.35)]"
+        }`}
+      >
         {segments.map((segment, index) =>
           segment.highlight ? (
             <span
               key={index}
-              className="mx-0.5 inline box-decoration-clone rounded-[4px] bg-[#fdbf3e] px-1.5 py-0.5 font-bold text-blue shadow-[0_2px_12px_rgba(0,0,0,0.35)] [text-shadow:none]"
+              className={`mx-0.5 inline box-decoration-clone rounded-md px-2 py-0.5 font-bold text-blue ${
+                isAutoLead
+                  ? "bg-[#fdbf3e]/90 shadow-[0_2px_8px_rgba(253,191,62,0.35)] lg:rounded-[4px] lg:bg-[#fdbf3e] lg:shadow-[0_2px_12px_rgba(0,0,0,0.35)] lg:[text-shadow:none]"
+                  : isLightLead
+                    ? "bg-[#fdbf3e]/90 shadow-[0_2px_8px_rgba(253,191,62,0.35)]"
+                    : "rounded-[4px] bg-[#fdbf3e] shadow-[0_2px_12px_rgba(0,0,0,0.35)] [text-shadow:none]"
+              }`}
             >
               {segment.text}
             </span>
@@ -249,12 +265,21 @@ function ShieldCheckIcon() {
   );
 }
 
-function HeroTagline({ segments }) {
+function HeroTagline({ segments, surface = "light" }) {
   if (!segments?.length) return null;
+
+  const isLight = surface === "light";
+  const isAuto = surface === "auto";
 
   return (
     <div
-      className="relative mt-5 max-w-2xl overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-br from-white/14 via-white/8 to-teal/15 px-4 py-4 shadow-[0_10px_40px_rgba(0,0,0,0.28)] backdrop-blur-md sm:mt-6 sm:px-5 sm:py-[1.15rem] lg:max-w-xl"
+      className={`relative mt-5 max-w-2xl overflow-hidden rounded-2xl px-4 py-4 sm:mt-6 sm:px-5 sm:py-[1.15rem] lg:max-w-xl ${
+        isAuto
+          ? "border border-blue/10 bg-gradient-to-br from-[#eeecff]/80 via-white to-teal/5 shadow-[0_8px_32px_rgba(34,30,83,0.08)] lg:border-white/25 lg:bg-gradient-to-br lg:from-white/14 lg:via-white/8 lg:to-teal/15 lg:shadow-[0_10px_40px_rgba(0,0,0,0.28)] lg:backdrop-blur-md"
+          : isLight
+            ? "border border-blue/10 bg-gradient-to-br from-[#eeecff]/80 via-white to-teal/5 shadow-[0_8px_32px_rgba(34,30,83,0.08)]"
+            : "border border-white/25 bg-gradient-to-br from-white/14 via-white/8 to-teal/15 shadow-[0_10px_40px_rgba(0,0,0,0.28)] backdrop-blur-md"
+      }`}
       role="doc-subtitle"
     >
       <div
@@ -262,24 +287,46 @@ function HeroTagline({ segments }) {
         aria-hidden="true"
       />
       <div className="flex items-start gap-3 pl-2">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/25">
+        <span
+          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${
+            isAuto
+              ? "bg-teal/10 ring-teal/20 lg:bg-white/12 lg:ring-white/25"
+              : isLight
+                ? "bg-teal/10 ring-teal/20"
+                : "bg-white/12 ring-white/25"
+          }`}
+        >
           <ShieldCheckIcon />
         </span>
-        <p className="text-[1.05rem] font-semibold leading-snug tracking-tight text-white sm:text-lg lg:text-xl lg:leading-snug">
+        <p
+          className={`text-[1.05rem] font-semibold leading-snug tracking-tight sm:text-lg lg:text-xl lg:leading-snug ${
+            isAuto ? "text-blue lg:text-white" : isLight ? "text-blue" : "text-white"
+          }`}
+        >
           {segments.map((segment, index) =>
             segment.highlight ? (
               <span key={index} className="relative mx-0.5 inline-block font-bold">
-                <span className="relative z-10 bg-gradient-to-r from-[#ffe08a] via-[#fdbf3e] to-[#f5a623] bg-clip-text text-transparent">
+                <span
+                  className={`relative z-10 ${
+                    isAuto
+                      ? "text-[#c9870f] lg:bg-gradient-to-r lg:from-[#ffe08a] lg:via-[#fdbf3e] lg:to-[#f5a623] lg:bg-clip-text lg:text-transparent"
+                      : isLight
+                        ? "text-[#c9870f]"
+                        : "bg-gradient-to-r from-[#ffe08a] via-[#fdbf3e] to-[#f5a623] bg-clip-text text-transparent"
+                  }`}
+                >
                   {segment.text}
                 </span>
-                <span
-                  className="absolute -bottom-0.5 left-0 right-0 z-0 h-2 rounded-sm bg-teal/35"
-                  aria-hidden="true"
-                />
+                {isLight ? null : (
+                  <span
+                    className={`absolute -bottom-0.5 left-0 right-0 z-0 h-2 rounded-sm bg-teal/35 ${isAuto ? "hidden lg:block" : ""}`}
+                    aria-hidden="true"
+                  />
+                )}
               </span>
             ) : (
               <span key={index}>{segment.text}</span>
-            )
+            ),
           )}
         </p>
       </div>
@@ -287,13 +334,51 @@ function HeroTagline({ segments }) {
   );
 }
 
-function HeroCopy({ section }) {
+function HeroCopy({ section, surface = "light" }) {
+  const isLight = surface === "light";
+  const isAuto = surface === "auto";
+  const descriptionVariant = isAuto ? "autoLead" : isLight ? "lightLead" : "heroLead";
+
+  const primaryCtas = section.ctas?.filter((cta) => cta.variant !== "highlight") || [];
+  const highlightCtas = section.ctas?.filter((cta) => cta.variant === "highlight") || [];
+
+  function ctaClassName(cta) {
+    const variant = cta.variant ?? "primary";
+    const baseAuto =
+      "inline-flex items-center justify-center px-5 py-3 text-base font-semibold text-white transition-colors w-full sm:w-auto sm:min-w-[12rem] rounded-xl shadow-[0_8px_24px_rgba(34,30,83,0.12)] transition-all hover:-translate-y-0.5 lg:w-fit lg:rounded-md lg:shadow-[0_8px_20px_rgba(0,0,0,0.22)] lg:hover:translate-y-0";
+    const baseDesktop =
+      "inline-flex w-fit items-center justify-center rounded-md px-5 py-3 text-base font-semibold text-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] transition-colors";
+    const baseLight =
+      "inline-flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-base font-semibold text-white shadow-[0_8px_24px_rgba(34,30,83,0.12)] transition-all hover:-translate-y-0.5 sm:w-auto sm:min-w-[12rem]";
+    const base = isAuto ? baseAuto : isLight ? baseLight : baseDesktop;
+
+    if (variant === "secondary") {
+      return `${base} bg-blue hover:bg-teal`;
+    }
+    if (variant === "highlight") {
+      return `${base} bg-[#e24b4b] shadow-[0_8px_24px_rgba(226,75,75,0.35)] hover:bg-[#c93d3d] ${
+        isAuto ? "lg:ring-2 lg:ring-white/30" : isLight ? "" : "ring-2 ring-white/30"
+      }`;
+    }
+    return `${base} bg-teal hover:bg-blue`;
+  }
+
   return (
     <div className="min-w-0 lg:pt-2">
       {section.badge ? (
-        <p className="inline-flex max-w-full items-center gap-2 rounded-md bg-white/12 px-2.5 py-1.5 ring-1 ring-inset ring-white/25 backdrop-blur-[6px]">
+        <p
+          className={`inline-flex max-w-full items-center gap-2 px-3 py-1.5 ${
+            isAuto
+              ? "rounded-full bg-teal/10 ring-1 ring-inset ring-teal/25 lg:rounded-md lg:bg-white/12 lg:ring-white/25 lg:backdrop-blur-[6px]"
+              : isLight
+                ? "rounded-full bg-teal/10 ring-1 ring-inset ring-teal/25"
+                : "rounded-md bg-white/12 ring-1 ring-inset ring-white/25 backdrop-blur-[6px]"
+          }`}
+        >
           <span
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-teal text-white"
+            className={`flex h-6 w-6 shrink-0 items-center justify-center bg-teal text-white ${
+              isLight || isAuto ? "rounded-full" : "rounded"
+            }`}
             aria-hidden="true"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -302,64 +387,156 @@ function HeroCopy({ section }) {
               <path d="M9 21v-6h6v6" />
             </svg>
           </span>
-          <span className="text-sm font-semibold leading-snug text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.65),0_2px_10px_rgba(0,0,0,0.45)] sm:text-[15px]">
+          <span
+            className={`text-sm font-semibold leading-snug sm:text-[15px] ${
+              isAuto
+                ? "text-blue lg:text-white lg:[text-shadow:0_1px_3px_rgba(0,0,0,0.65),0_2px_10px_rgba(0,0,0,0.45)]"
+                : isLight
+                  ? "text-blue"
+                  : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.65),0_2px_10px_rgba(0,0,0,0.45)]"
+            }`}
+          >
             {section.badge}
           </span>
         </p>
       ) : null}
 
-      {section.tagline?.length ? <HeroTagline segments={section.tagline} /> : null}
+      {section.tagline?.length ? (
+        <HeroTagline segments={section.tagline} surface={surface} />
+      ) : null}
 
-      <h1 className="mt-4 text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)] sm:mt-5 sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+      <h1
+        className={`mt-4 text-[1.75rem] font-bold leading-[1.12] tracking-tight sm:mt-5 sm:text-4xl md:text-5xl lg:text-[3.25rem] ${
+          isAuto
+            ? "text-blue lg:text-white lg:[text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)]"
+            : isLight
+              ? "text-blue"
+              : "text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)]"
+        }`}
+      >
         {section.title}
         {section.titleHighlight ? (
           <>
             {" "}
-            <span className="text-[#fdbf3e] [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)]">
+            <span
+              className={
+                isAuto
+                  ? "text-[#e5a012] lg:text-[#fdbf3e] lg:[text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)]"
+                  : isLight
+                    ? "text-[#e5a012]"
+                    : "text-[#fdbf3e] [text-shadow:0_2px_8px_rgba(0,0,0,0.55),0_4px_24px_rgba(0,0,0,0.4)]"
+              }
+            >
               {section.titleHighlight}
             </span>
           </>
         ) : null}
       </h1>
 
-      <HighlightedCopy segments={section.description} variant="heroLead" />
+      <HighlightedCopy segments={section.description} variant={descriptionVariant} />
 
       {section.ctas?.length ? (
-        <div className="mt-8 flex flex-col gap-4 sm:mt-9 sm:gap-5">
-          {section.ctas.filter((cta) => cta.variant !== "highlight").length ? (
-            <div className="flex flex-col items-start gap-4 sm:gap-5">
-              {section.ctas
-                .filter((cta) => cta.variant !== "highlight")
-                .map((cta) => {
-                  const variant = cta.variant ?? "primary";
-                  const className =
-                    variant === "secondary" ? "bg-blue hover:bg-teal" : "bg-teal hover:bg-blue";
-
-                  return (
-                    <Link
-                      key={cta.label}
-                      href={cta.href}
-                      className={`inline-flex items-center justify-center rounded-md px-5 py-3 text-base font-semibold text-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] transition-colors ${className}`}
-                    >
-                      {cta.label}
-                    </Link>
-                  );
-                })}
-            </div>
-          ) : null}
-          {section.ctas
-            .filter((cta) => cta.variant === "highlight")
-            .map((cta) => (
-              <Link
-                key={cta.label}
-                href={cta.href}
-                className="inline-flex w-fit items-center justify-center rounded-md bg-[#e24b4b] px-5 py-3 text-base font-semibold text-white shadow-[0_8px_24px_rgba(226,75,75,0.45)] ring-2 ring-white/30 transition-colors hover:bg-[#c93d3d]"
-              >
+        <div
+          className={
+            isAuto
+              ? "mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4 lg:mt-9 lg:flex-col lg:items-start lg:gap-5"
+              : isLight
+                ? "mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4"
+                : "mt-8 flex flex-col gap-4 sm:mt-9 sm:gap-5"
+          }
+        >
+          {isLight || isAuto ? (
+            section.ctas.map((cta) => (
+              <Link key={cta.label} href={cta.href} className={ctaClassName(cta)}>
                 {cta.label}
               </Link>
-            ))}
+            ))
+          ) : (
+            <>
+              {primaryCtas.length ? (
+                <div className="flex flex-col items-start gap-4 sm:gap-5">
+                  {primaryCtas.map((cta) => (
+                    <Link key={cta.label} href={cta.href} className={ctaClassName(cta)}>
+                      {cta.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+              {highlightCtas.map((cta) => (
+                <Link key={cta.label} href={cta.href} className={ctaClassName(cta)}>
+                  {cta.label}
+                </Link>
+              ))}
+            </>
+          )}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function HeroBackgroundSlideshow({ images, activeIndex }) {
+  if (!images.length) return null;
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0 hidden bg-[#1c2430] lg:block" aria-hidden="true">
+      {images.map((src, index) => (
+        <div
+          key={src}
+          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+            index === activeIndex ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ backgroundImage: `url(${src})` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function HeroImageBanner({ images, activeIndex, onSelect }) {
+  if (!images.length) return null;
+
+  return (
+    <div className="relative left-1/2 isolate w-screen max-w-[100vw] -translate-x-1/2 lg:hidden">
+      <div className="relative w-full">
+        {images.map((src, index) => {
+          const isActive = index === activeIndex;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              width={1920}
+              height={780}
+              className={`block w-full h-auto transition-opacity duration-1000 ${
+                isActive
+                  ? "relative z-[1] opacity-100"
+                  : "absolute left-0 top-0 z-0 opacity-0"
+              }`}
+              decoding={index === 0 ? "sync" : "async"}
+              fetchPriority={index === 0 ? "high" : "low"}
+            />
+          );
+        })}
+
+        {images.length > 1 ? (
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-10 flex justify-center gap-2 bg-gradient-to-t from-black/40 via-black/5 to-transparent px-4 pb-3 pt-6">
+            {images.map((src, index) => (
+              <button
+                key={src}
+                type="button"
+                aria-label={`Show hero image ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => onSelect(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === activeIndex ? "w-7 bg-white" : "w-2 bg-white/60 hover:bg-white/85"
+                }`}
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -444,29 +621,17 @@ export default function HeroSectionCopy({ content }) {
   return (
     <>
       <div id="estimate" className="relative isolate scroll-mt-28 overflow-hidden">
-        {/* Background-only slider (does not affect headline or form) */}
-        <div className="pointer-events-none absolute inset-0 z-0 bg-[#1c2430]" aria-hidden="true">
-          {backgroundImages.map((src, index) => (
-            <div
-              key={src}
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
-                index === activeBackground ? "opacity-100" : "opacity-0"
-              }`}
-              style={{ backgroundImage: `url(${src})` }}
-            />
-          ))}
-        </div>
+        <HeroBackgroundSlideshow images={backgroundImages} activeIndex={activeBackground} />
 
-        {/* Overlay — mobile only */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-black/40 lg:hidden"
-          aria-hidden="true"
+        <HeroImageBanner
+          images={backgroundImages}
+          activeIndex={activeBackground}
+          onSelect={setActiveBackground}
         />
 
-        {/* Banner content — form stays beside copy on desktop only */}
         <section className="relative z-10" aria-label="Welcome to FMP Flooring">
-          <div className="relative mx-auto grid max-w-7xl items-start gap-6 px-4 pt-14 pb-12 sm:px-8 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-8 lg:px-10 lg:pt-20 lg:pb-14 xl:pt-24 xl:pb-16">
-            <HeroCopy section={section} />
+          <div className="relative mx-auto grid max-w-7xl items-start gap-6 bg-white px-4 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-8 lg:bg-transparent lg:px-10 lg:pt-20 lg:pb-14 xl:pt-24 xl:pb-16">
+            <HeroCopy section={section} surface="auto" />
             <div className="hidden w-[26rem] max-w-none justify-self-end lg:block">
               <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2" />
             </div>
@@ -474,8 +639,7 @@ export default function HeroSectionCopy({ content }) {
         </section>
       </div>
 
-      {/* Mobile: form below banner so the hero image stays uncluttered */}
-      <div className="bg-greylight px-4 py-8 sm:px-8 lg:hidden">
+      <div className="bg-[#f4f5f8] px-4 py-8 sm:px-8 lg:hidden">
         <div className="mx-auto w-full max-w-[26rem]">
           <EstimateFormCard iframeId="inline-qvI3LVdUNkwaVf8kgsKE-homev2-mobile" twin="mobile" />
         </div>

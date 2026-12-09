@@ -20,7 +20,7 @@ export const footerDefaults = {
   blurb: "We are a fully licensed, bonded, and insured flooring service provider trusted for a wide range of federal and state projects.",
   facebookUrl: "https://www.facebook.com/people/FMP-Flooring/100084480100386/",
   instagramUrl: "https://www.instagram.com/fmpflooring/",
-  youtubeUrl: "https://www.youtube.com/@furnishmyplace4954",
+  youtubeUrl: "https://www.youtube.com/@FMPFLOORINGLLC/shorts",
   address: "4013 Dearborn Pl, Concord, NC 28027, United States",
   phone: "+1 9802521648",
   phoneHref: "tel:+19802521648",

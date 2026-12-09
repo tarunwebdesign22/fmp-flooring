@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { youtubeThumbnailCandidates } from "@/lib/youtube-thumbnails";
 
 function PlayIcon() {
   return (
@@ -144,20 +145,40 @@ function LocalVideoCard({ video, onPlay }) {
 }
 
 function YouTubeVideoCard({ video, onPlay }) {
+  const candidates = video.poster
+    ? [video.poster, FALLBACK_POSTER]
+    : video.youtubeId
+      ? [...youtubeThumbnailCandidates(video.youtubeId), FALLBACK_POSTER]
+      : [FALLBACK_POSTER];
+  const [posterIndex, setPosterIndex] = useState(0);
+  const poster = candidates[posterIndex] || FALLBACK_POSTER;
+
+  useEffect(() => {
+    setPosterIndex(0);
+  }, [video.youtubeId, video.poster]);
+
+  const handlePosterError = () => {
+    setPosterIndex((prev) => {
+      const next = prev + 1;
+      return next < candidates.length ? next : prev;
+    });
+  };
+
   return (
     <article className="group overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_rgba(34,30,83,0.08)]">
       <button
         type="button"
         onClick={() => onPlay(video)}
-        className="relative block aspect-video w-full overflow-hidden bg-blue/10 text-left"
+        className="relative block aspect-[9/16] w-full overflow-hidden bg-blue/10 text-left"
         aria-label={`Play ${video.title}`}
       >
         <Image
-          src={video.poster}
+          src={poster}
           alt={video.title}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          onError={handlePosterError}
         />
         <span className="absolute inset-0 flex items-center justify-center bg-blue/25 transition-colors group-hover:bg-blue/35">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#fdbf3e] text-blue shadow-md">
@@ -213,7 +234,7 @@ function VideoModal({ video, onClose }) {
         className={`relative overflow-hidden rounded-xl bg-black shadow-2xl ${
           isLocal
             ? "flex max-h-[85vh] w-full max-w-lg items-center justify-center sm:max-w-md"
-            : "w-full max-w-4xl"
+            : "flex max-h-[85vh] w-full max-w-md items-center justify-center"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -236,7 +257,7 @@ function VideoModal({ video, onClose }) {
             className="max-h-[85vh] w-full object-contain"
           />
         ) : (
-          <div className="aspect-video w-full">
+          <div className="aspect-[9/16] w-full max-w-md max-h-[85vh]">
             <iframe
               src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
               title={video.title}

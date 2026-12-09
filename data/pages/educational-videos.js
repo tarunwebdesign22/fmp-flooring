@@ -11,38 +11,31 @@ const content = {
       "title": "Educational Videos",
       "description": "Short videos covering flooring tips, product education, and installation insights to help you make confident decisions.",
       "buttonText": "View Our Youtube Channel",
-      "buttonHref": "https://www.youtube.com/@furnishmyplace4954",
+      "buttonHref": "https://www.youtube.com/@FMPFLOORINGLLC/shorts",
       "videos": [
         {
-          "title": "Video 1",
-          "src": "/videos/video-1.mp4",
-          "duration": "Video"
+          "title": "Laminate or LVP? 🤔 Here's the quick breakdown",
+          "youtubeId": "qNAid6VPppY"
         },
         {
-          "title": "Video 2",
-          "src": "/videos/video-2.mp4",
-          "duration": "Video"
+          "title": "STOP! Don’t sign that flooring contract yet",
+          "youtubeId": "2nDFyIPce0E"
         },
         {
-          "title": "Video 3",
-          "src": "/videos/video-3.mp4",
-          "duration": "Video"
+          "title": "Your floor has more red flags than your ex",
+          "youtubeId": "k0rG_YVrjIs"
         },
         {
-          "title": "Video 4",
-          "src": "/videos/video-4.mp4",
-          "poster": "/images/educational-videos/showroom-consultation.webp",
-          "duration": "Video"
+          "title": "We ranked every major flooring type. Do you agree?",
+          "youtubeId": "8TlpBVtqCBw"
         },
         {
-          "title": "Video 5",
-          "src": "/videos/video-5.mp4",
-          "duration": "Video"
+          "title": "Luxury Vinyl Plank Flooring | Built to Last!",
+          "youtubeId": "R2K5UhCyoa8"
         },
         {
-          "title": "Video 6",
-          "src": "/videos/video-6.mp4",
-          "duration": "Video"
+          "title": "A beautiful floor deserves a flawless finish",
+          "youtubeId": "VFo4bM_5B4Y"
         }
       ]
     }

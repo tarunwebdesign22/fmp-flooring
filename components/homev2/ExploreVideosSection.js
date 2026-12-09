@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { youtubeThumbnailCandidates } from "@/lib/youtube-thumbnails";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -208,6 +209,61 @@ function VideoCard({ video, onPlay }) {
   );
 }
 
+function YouTubeShortCard({ video, onPlay }) {
+  const candidates = video.poster
+    ? [video.poster, FALLBACK_POSTER]
+    : video.youtubeId
+      ? [...youtubeThumbnailCandidates(video.youtubeId), FALLBACK_POSTER]
+      : [FALLBACK_POSTER];
+  const [posterIndex, setPosterIndex] = useState(0);
+  const posterSrc = candidates[posterIndex] || FALLBACK_POSTER;
+
+  useEffect(() => {
+    setPosterIndex(0);
+  }, [video.youtubeId, video.poster]);
+
+  const handlePosterError = () => {
+    setPosterIndex((prev) => {
+      const next = prev + 1;
+      return next < candidates.length ? next : prev;
+    });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={() => onPlay(video)}
+      className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-blue/10 text-left shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+      aria-label={`Play video ${video.title || ""}`}
+    >
+      <Image
+        src={posterSrc}
+        alt={video.title || "YouTube Short"}
+        fill
+        className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+        onError={handlePosterError}
+      />
+      <span className="absolute inset-0 flex items-center justify-center bg-blue/10 transition-colors group-hover:bg-blue/20">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-[1px] sm:h-14 sm:w-14">
+          <PlayIcon />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function ExploreVideoCard({ video, onPlay }) {
+  if (video.youtubeId) {
+    return <YouTubeShortCard video={video} onPlay={onPlay} />;
+  }
+  return <VideoCard video={video} onPlay={onPlay} />;
+}
+
+function videoCardKey(video, index) {
+  return `${video.youtubeId || video.src || video.title}-${index}`;
+}
+
 function VideoModal({ video, onClose }) {
   useEffect(() => {
     if (!video) return;
@@ -227,16 +283,22 @@ function VideoModal({ video, onClose }) {
 
   if (!video) return null;
 
+  const isYouTube = Boolean(video.youtubeId);
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Video player"
+      aria-label={video.title || "Video player"}
     >
       <div
-        className="relative flex max-h-[85vh] w-full max-w-lg items-center justify-center overflow-hidden rounded-xl bg-black shadow-2xl sm:max-w-md"
+        className={`relative overflow-hidden rounded-xl bg-black shadow-2xl ${
+          isYouTube
+            ? "flex max-h-[85vh] w-full max-w-md items-center justify-center"
+            : "flex max-h-[85vh] w-full max-w-lg items-center justify-center sm:max-w-md"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -247,14 +309,26 @@ function VideoModal({ video, onClose }) {
         >
           <CloseIcon />
         </button>
-        <video
-          src={encodeURI(video.src)}
-          poster={video.poster ? encodeURI(video.poster) : undefined}
-          controls
-          autoPlay
-          playsInline
-          className="max-h-[85vh] w-full object-contain"
-        />
+        {isYouTube ? (
+          <div className="aspect-[9/16] w-full max-h-[85vh]">
+            <iframe
+              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+              title={video.title || "YouTube video"}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        ) : (
+          <video
+            src={encodeURI(video.src)}
+            poster={video.poster ? encodeURI(video.poster) : undefined}
+            controls
+            autoPlay
+            playsInline
+            className="max-h-[85vh] w-full object-contain"
+          />
+        )}
       </div>
     </div>
   );
@@ -368,18 +442,18 @@ export default function ExploreVideosSection({ content }) {
             <Slider key={`${activeTab}-${slidesToShow}`} ref={sliderRef} {...settings}>
               {videos.map((video, index) => (
                 <div
-                  key={`${currentTab.id}-${video.src}-${index}`}
+                  key={`${currentTab.id}-${videoCardKey(video, index)}`}
                   className="px-1 pb-2"
                 >
-                  <VideoCard video={video} onPlay={setActiveVideo} />
+                  <ExploreVideoCard video={video} onPlay={setActiveVideo} />
                 </div>
               ))}
             </Slider>
           ) : (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {videos.slice(0, 4).map((video, index) => (
-                <VideoCard
-                  key={`${currentTab.id}-${video.src}-${index}`}
+                <ExploreVideoCard
+                  key={`${currentTab.id}-${videoCardKey(video, index)}`}
                   video={video}
                   onPlay={setActiveVideo}
                 />
